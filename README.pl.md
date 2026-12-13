@@ -14,8 +14,20 @@ Wersja 0.1, licencja MIT (`LICENSE`). Atrybucje, znaki towarowe i brak powiąza�
 
 Nie zastępuje uprawnień, bramek technicznych (allowlisty, dry-run, wersjonowanie danych) ani przeglądu przez człowieka. Skille bezpieczeństwa uzupełniają te mechanizmy, nie zastępują ich.
 
+## Zastrzeżenie
+
+Projekt jest udostępniony **„tak jak jest” (as is), bez jakiejkolwiek gwarancji**, na licencji MIT (`LICENSE`). Skille to pomoce i szablony do pracy agentów AI. Nie są poradą zawodową, prawną, medyczną, finansową ani z zakresu bezpieczeństwa i nie są certyfikowanymi implementacjami żadnego standardu. Nie były testowane na modelach językowych.
+
+Za sposób użycia odpowiadasz Ty: sprawdzaj, co robią Twoje agenty, utrzymuj własne uprawnienia, kopie zapasowe i zabezpieczenia techniczne, a skille przetestuj, zanim zaczniesz na nich polegać. W najszerszym zakresie dopuszczalnym przez prawo autor nie odpowiada za szkody ani straty wynikłe z użycia projektu.
+
 ## Instalacja
 
+Najprościej pobrać paczkę ze strony [Releases](https://github.com/DawidAdamski/SpecialSkills/releases):
+- `SpecialSkills-<wersja>-pl.zip` — wszystkie skille po polsku; `SpecialSkills-<wersja>-en.zip` — po angielsku;
+- `<skill>.zip` — pojedynczy skill angielski, gotowy do wgrania osobno (np. jako własny skill w Claude);
+- `SHA256SUMS.txt` — sumy kontrolne.
+
+Instalacja ręczna:
 1. Skopiuj katalogi skilli z `pl/` do katalogu skilli swojego klienta, np. `~/.claude/skills/` (Claude Code, skille osobiste) albo `.claude/skills/` w repozytorium (skille projektu). Inne klienty zgodne z Agent Skills mają własne ścieżki.
 2. Łańcuchy wywołują skille pojedyncze po nazwie. Instaluj je razem z zależnościami wymienionymi w sekcji „Wymaga skilli” każdego łańcucha. Najprościej: skopiuj cały zestaw.
 

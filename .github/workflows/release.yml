@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build archives
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          bash scripts/build-release.sh "$version"
+
+      - name: Extract release notes from CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" {on=1; next}
+            on && /^## \[/ {exit}
+            on {print}
+          ' CHANGELOG.md > release-notes.md
+          {
+            echo
+            echo "## Downloads"
+            echo
+            echo "- \`SpecialSkills-$version-en.zip\` — all English skills (main edition)"
+            echo "- \`SpecialSkills-$version-pl.zip\` — all Polish skills"
+            echo "- \`<skill>.zip\` — a single English skill, ready to upload on its own"
+            echo "- \`SHA256SUMS.txt\` — checksums"
+            echo
+            echo "Provided \"as is\", without warranty of any kind, under the MIT License. See the Disclaimer in README.md."
+          } >> release-notes.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "SpecialSkills $GITHUB_REF_NAME" \
+            --notes-file release-notes.md \
+            dist/*.zip dist/skills-en/*.zip dist/SHA256SUMS.txt

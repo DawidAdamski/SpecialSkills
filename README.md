@@ -12,8 +12,20 @@ Version 0.1, MIT licence (`LICENSE`). Attribution, trademarks and the no-affilia
 
 It does not replace permissions, technical safeguards (allowlists, dry runs, data versioning) or human review. The safety skills add to those mechanisms. They do not substitute for them.
 
+## Disclaimer
+
+This project is provided **"as is", without warranty of any kind**, under the MIT License (see `LICENSE`). The skills are writing aids and templates for AI agents. They are not professional, legal, medical, financial or safety advice, and they are not certified implementations of any standard. They have not been tested on language models.
+
+You are responsible for how you use them: review what your agents do, keep your own permissions, backups and technical safeguards in place, and test the skills before relying on them. To the maximum extent permitted by applicable law, the author is not liable for any damage or loss arising from the use of this project.
+
 ## Installation
 
+The easiest way is a release archive from the [Releases](https://github.com/DawidAdamski/SpecialSkills/releases) page:
+- `SpecialSkills-<version>-en.zip` — all English skills; `SpecialSkills-<version>-pl.zip` — all Polish skills;
+- `<skill>.zip` — one English skill, ready to upload on its own (e.g. as a custom skill in Claude);
+- `SHA256SUMS.txt` — checksums.
+
+Manual installation:
 1. Copy the skill folders into your client's skills directory, e.g. `~/.claude/skills/` (Claude Code, personal skills) or `.claude/skills/` in a repository (project skills). Other Agent Skills clients use their own paths.
 2. Chains call single skills by name. Install each chain together with the skills listed under "Requires skills" in its file. The simplest option is to copy the whole set.
 3. A Polish edition with the same skill names and Polish trigger phrases lives in `pl/`. Install one edition, not both, because the names collide.
