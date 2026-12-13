@@ -23,7 +23,7 @@ Za sposób użycia odpowiadasz Ty: sprawdzaj, co robią Twoje agenty, utrzymuj w
 ## Instalacja
 
 Najprościej pobrać paczkę ze strony [Releases](https://github.com/DawidAdamski/SpecialSkills/releases):
-- `SpecialSkills-<wersja>-pl.zip` — wszystkie skille po polsku; `SpecialSkills-<wersja>-en.zip` — po angielsku;
+- `SpecialSkills-<wersja>-pl.zip` — wszystkie skille po polsku, każdy spakowany jako osobny `<skill>.zip`, plus README, LICENSE, NOTICE i CHANGELOG; `SpecialSkills-<wersja>-en.zip` — to samo dla wersji angielskiej;
 - `<skill>.zip` — pojedynczy skill angielski, gotowy do wgrania osobno (np. jako własny skill w Claude);
 - `SHA256SUMS.txt` — sumy kontrolne.
 

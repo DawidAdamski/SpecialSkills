@@ -67,8 +67,8 @@ jobs:
             echo
             echo "## Downloads"
             echo
-            echo "- \`SpecialSkills-$VERSION-en.zip\` — all English skills (main edition)"
-            echo "- \`SpecialSkills-$VERSION-pl.zip\` — all Polish skills"
+            echo "- \`SpecialSkills-$VERSION-en.zip\` — all English skills (main edition), each as its own \`<skill>.zip\`, plus README, LICENSE, NOTICE and CHANGELOG"
+            echo "- \`SpecialSkills-$VERSION-pl.zip\` — all Polish skills, packed the same way"
             echo "- \`<skill>.zip\` — a single English skill, ready to upload on its own"
             echo "- \`SHA256SUMS.txt\` — checksums"
             echo

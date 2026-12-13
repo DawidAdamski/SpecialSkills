@@ -21,7 +21,7 @@ You are responsible for how you use them: review what your agents do, keep your 
 ## Installation
 
 The easiest way is a release archive from the [Releases](https://github.com/DawidAdamski/SpecialSkills/releases) page:
-- `SpecialSkills-<version>-en.zip` — all English skills; `SpecialSkills-<version>-pl.zip` — all Polish skills;
+- `SpecialSkills-<version>-en.zip` — all English skills, each packed as its own `<skill>.zip`, plus README, LICENSE, NOTICE and CHANGELOG; `SpecialSkills-<version>-pl.zip` — the same for the Polish edition;
 - `<skill>.zip` — one English skill, ready to upload on its own (e.g. as a custom skill in Claude);
 - `SHA256SUMS.txt` — checksums.
 

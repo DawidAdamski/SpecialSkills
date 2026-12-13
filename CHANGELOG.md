@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-14
+
+### Changed
+- Edition bundles now contain each skill as its own `<skill>.zip` (zip of zips), next to README, LICENSE, NOTICE and CHANGELOG, so every skill can be uploaded straight from the bundle.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added
@@ -17,5 +22,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Known limitations
 - Prompt snippets, templates and trigger descriptions have not been evaluated on any model.
 
-[Unreleased]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/DawidAdamski/SpecialSkills/releases/tag/v0.1.0
