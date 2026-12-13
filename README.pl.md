@@ -329,3 +329,7 @@ Attempto Controlled English / CNL-P (wyniki na poziomie zwykłych promptów przy
 ## Źródło
 
 Research „Standardy pisania dla agentów AI” (grudzień 2026): cztery strumienie (specyfikacje, handoffy, niepewność i bezpieczeństwo, struktura bazy wiedzy). Źródła są podane w każdym `SKILL.md`.
+
+## Wydanie nowej wersji
+
+Dopisz wpis `## [x.y.z] - RRRR-MM-DD` w `CHANGELOG.md` i wypchnij zmiany na `main`. Workflow Release sam opublikuje `vx.y.z` ze wszystkimi paczkami. Jeśli taki release już istnieje, workflow nic nie robi.

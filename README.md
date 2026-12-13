@@ -325,3 +325,7 @@ Attempto Controlled English / CNL-P (on par with natural-language prompts, harde
 ## Source
 
 Research "Standardy pisania dla agentów AI" (Writing standards for AI agents), December 2026: four research streams on specs, handoffs, uncertainty and safety, and knowledge-base structure. Sources are cited in each `SKILL.md`.
+
+## Releasing a new version
+
+Add a `## [x.y.z] - YYYY-MM-DD` entry to `CHANGELOG.md` and push to `main`. The Release workflow publishes `vx.y.z` with all archives automatically. If that release already exists, the workflow does nothing.

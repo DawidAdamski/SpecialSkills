@@ -1,12 +1,24 @@
 name: Release
 
+# Publishes a downloadable release automatically.
+# The version is the newest "## [x.y.z]" entry in CHANGELOG.md.
+# If release v<version> does not exist yet, the workflow builds the archives,
+# creates the tag on the current commit and publishes the release.
+# If it already exists, the workflow does nothing.
+# To release a new version: add a "## [x.y.z] - YYYY-MM-DD" entry to CHANGELOG.md and push to main.
+
 on:
   push:
-    tags:
-      - "v*"
+    branches:
+      - main
+  workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -14,16 +26,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build archives
+      - name: Read version from CHANGELOG
+        id: version
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          bash scripts/build-release.sh "$version"
+          version="$(grep -m1 -oE '^## \[[0-9]+\.[0-9]+\.[0-9]+[^]]*\]' CHANGELOG.md | sed -E 's/^## \[(.*)\]$/\1/')"
+          if [ -z "$version" ]; then
+            echo "No released version found in CHANGELOG.md" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
 
-      - name: Extract release notes from CHANGELOG
+      - name: Check whether the release exists
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          awk -v v="$version" '
-            $0 ~ "^## \\[" v "\\]" {on=1; next}
+          if gh release view "${{ steps.version.outputs.tag }}" >/dev/null 2>&1; then
+            echo "Release ${{ steps.version.outputs.tag }} already exists, nothing to do."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build archives
+        if: steps.exists.outputs.exists == 'false'
+        run: bash scripts/build-release.sh "${{ steps.version.outputs.version }}"
+
+      - name: Write release notes
+        if: steps.exists.outputs.exists == 'false'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v v="$VERSION" '
+            index($0, "## [" v "]") == 1 {on=1; next}
             on && /^## \[/ {exit}
             on {print}
           ' CHANGELOG.md > release-notes.md
@@ -31,8 +67,8 @@ jobs:
             echo
             echo "## Downloads"
             echo
-            echo "- \`SpecialSkills-$version-en.zip\` — all English skills (main edition)"
-            echo "- \`SpecialSkills-$version-pl.zip\` — all Polish skills"
+            echo "- \`SpecialSkills-$VERSION-en.zip\` — all English skills (main edition)"
+            echo "- \`SpecialSkills-$VERSION-pl.zip\` — all Polish skills"
             echo "- \`<skill>.zip\` — a single English skill, ready to upload on its own"
             echo "- \`SHA256SUMS.txt\` — checksums"
             echo
@@ -40,10 +76,13 @@ jobs:
           } >> release-notes.md
 
       - name: Publish release
+        if: steps.exists.outputs.exists == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            --title "SpecialSkills $GITHUB_REF_NAME" \
+          gh release create "$TAG" \
+            --target "$GITHUB_SHA" \
+            --title "SpecialSkills $TAG" \
             --notes-file release-notes.md \
             dist/*.zip dist/skills-en/*.zip dist/SHA256SUMS.txt

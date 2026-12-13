@@ -12,7 +12,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - 3 chain skills: `chain-spec-with-tests`, `chain-delegation`, `chain-research`.
 - English edition (main, repository root) and Polish edition (`pl/`) with the same skill names.
 - MIT licence, NOTICE with trademark and source attribution, and a disclaimer.
-- Release archives built by GitHub Actions: one zip per edition and one zip per English skill.
+- Automatic releases: on every push to `main`, GitHub Actions publishes the newest CHANGELOG version as a downloadable release (one zip per edition, one zip per English skill, checksums) if it does not exist yet.
 
 ### Known limitations
 - Prompt snippets, templates and trigger descriptions have not been evaluated on any model.
