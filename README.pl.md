@@ -2,6 +2,8 @@
 
 *English (main version): [README.md](README.md)*
 
+**Prezentacja (po angielsku):** [https://dawidadamski.github.io/SpecialSkills/](https://dawidadamski.github.io/SpecialSkills/) — dla każdego skilla: na czym bazuje, dlaczego nadaje się na skill i przykład z wynikiem. Źródło: `slides/deck.md` (Marp).
+
 > **Wersja polska.** Główna wersja zestawu jest po angielsku i leży w katalogu głównym repozytorium. Polska wersja leży w `pl/`. Ma te same nazwy skilli (angielskie identyfikatory), polskie opisy wyzwalające i polską treść, więc odpala się na prośby po polsku. Instaluj jeden z dwóch zestawów, nie oba naraz, bo nazwy się powtarzają.
 
 Zestaw 19 skilli i 3 łańcuchów (chain skills) dla agentów AI. Skille przenoszą na pracę agenta standardy i praktyki z lotnictwa, wywiadu, wojska, medycyny, inżynierii wymagań i dokumentacji technicznej. Część skilli łączy kilka pokrewnych standardów.

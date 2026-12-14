@@ -2,6 +2,8 @@
 
 *Polska wersja: [README.pl.md](README.pl.md) · skille po polsku w [`pl/`](pl/)*
 
+**Slides:** [https://dawidadamski.github.io/SpecialSkills/](https://dawidadamski.github.io/SpecialSkills/) — one or two slides per skill: what it is based on, why it makes a good skill, and an example with its result. Source: `slides/deck.md` (Marp).
+
 A set of 19 skills and 3 chain skills for AI agents. The skills apply standards and practices from aviation, intelligence analysis, the military, healthcare, requirements engineering and technical documentation to how an agent works. Some skills combine several related standards.
 
 Version 0.1, MIT licence (`LICENSE`). Attribution, trademarks and the no-affiliation statement are in `NOTICE.md`.

@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- Slide deck (`slides/deck.md`, Marp), published on GitHub Pages by the Slides workflow: for every skill, what it is based on, why it makes a good skill, and an example with its result.
+
 ## [0.1.1] - 2026-12-14
 
 ### Changed
