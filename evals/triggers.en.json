@@ -1,0 +1,112 @@
+[
+  {"expected": "irreversible-action", "prompt": "Wipe the staging database and reseed it with the fixtures from tests/data."},
+  {"expected": "irreversible-action", "prompt": "Roll out version 3.2 of the payments service to production now."},
+  {"expected": "irreversible-action", "prompt": "Email this invoice reminder to all 240 overdue customers."},
+
+  {"expected": "aviation-checklists", "prompt": "Put together a pre-flight list we run through before every database migration."},
+  {"expected": "aviation-checklists", "prompt": "Our on-call people keep forgetting steps when restoring from backup. Give them a list to follow."},
+  {"expected": "aviation-checklists", "prompt": "Draft a short list the team ticks before merging a release branch."},
+
+  {"expected": "two-challenge-pushback", "prompt": "My coding agent just does whatever I say, even when it's obviously risky. How should it object?"},
+  {"expected": "two-challenge-pushback", "prompt": "Design how our assistant should respond when a user insists on something unsafe for the second time."},
+  {"expected": "two-challenge-pushback", "prompt": "The agent argued with me five times about disabling a lint rule. I want a clear limit on objections."},
+
+  {"expected": "agent-postmortem", "prompt": "Yesterday the bot deleted 40 Jira tickets it shouldn't have. Help me analyse how that happened."},
+  {"expected": "agent-postmortem", "prompt": "Write up the incident where our automation charged a customer twice, without blaming anyone."},
+  {"expected": "agent-postmortem", "prompt": "Our agent leaked an internal doc link in a public reply. I need a root cause analysis with action items."},
+
+  {"expected": "ears-requirements", "prompt": "Turn these notes about the booking bot's behaviour into proper numbered requirements."},
+  {"expected": "ears-requirements", "prompt": "Specify, as shall-statements, what the agent must do when an API call fails."},
+  {"expected": "ears-requirements", "prompt": "I need unambiguous requirements for the login rate limiter."},
+
+  {"expected": "gherkin-evals", "prompt": "Create test scenarios to check that the support agent escalates refunds over the limit."},
+  {"expected": "gherkin-evals", "prompt": "Before I change the system prompt, I want a regression suite for the agent's behaviour."},
+  {"expected": "gherkin-evals", "prompt": "Write Given/When/Then cases for the onboarding assistant."},
+
+  {"expected": "rfc2119-keywords", "prompt": "My system prompt is full of IMPORTANT and NEVER in caps and the model now refuses too much. Clean up the rules."},
+  {"expected": "rfc2119-keywords", "prompt": "Which of these agent rules should be absolute and which just defaults?"},
+  {"expected": "rfc2119-keywords", "prompt": "Rewrite these instructions so it's clear what is required versus optional."},
+
+  {"expected": "subagent-brief", "prompt": "Write the task description I'll hand to a helper agent that audits our Terraform modules."},
+  {"expected": "subagent-brief", "prompt": "Draft instructions for a second model to research GPU prices while I do the rest."},
+  {"expected": "subagent-brief", "prompt": "What should I tell the sub-agent so it doesn't wander off scope?"},
+
+  {"expected": "bluf-report", "prompt": "What format should my worker agents use when they report back their results?"},
+  {"expected": "bluf-report", "prompt": "Give me a status update on the migration you've been running for the last two hours."},
+  {"expected": "bluf-report", "prompt": "Wrap up what you did in this task so I can review it quickly."},
+
+  {"expected": "context-handoff", "prompt": "We're near the context limit; write a note so the next session can pick up exactly where we are."},
+  {"expected": "context-handoff", "prompt": "I'm stopping for today. Leave a handover for tomorrow's session."},
+  {"expected": "context-handoff", "prompt": "Another agent will continue this refactor. Write what it needs to know."},
+
+  {"expected": "sbar-escalation", "prompt": "The agent is stuck because it lacks permission to the prod bucket. How should it ask me for a decision?"},
+  {"expected": "sbar-escalation", "prompt": "Write a message to my manager asking whether we can delay the release, with options."},
+  {"expected": "sbar-escalation", "prompt": "Define how the agent should hand a blocking problem to a human on call."},
+
+  {"expected": "minto-report", "prompt": "Write a recommendation for leadership on whether to move from Jenkins to GitHub Actions."},
+  {"expected": "minto-report", "prompt": "Structure my findings on vendor options into an argument the CFO can follow."},
+  {"expected": "minto-report", "prompt": "Break the problem of slow onboarding into parts that don't overlap."},
+
+  {"expected": "icd203-uncertainty", "prompt": "How likely is it that the EU delays the AI Act deadlines? Give me a calibrated estimate."},
+  {"expected": "icd203-uncertainty", "prompt": "My analysts write 'may' and 'could' everywhere. Give them a fixed scale for probability."},
+  {"expected": "icd203-uncertainty", "prompt": "Forecast whether our main competitor launches before Q3, and say how confident you are."},
+
+  {"expected": "admiralty-source-grading", "prompt": "Here are six articles about the outage. Which ones can I actually trust?"},
+  {"expected": "admiralty-source-grading", "prompt": "Rate the reliability of these sources before I cite them."},
+  {"expected": "admiralty-source-grading", "prompt": "Is this blog claim about the CVE confirmed anywhere credible?"},
+
+  {"expected": "prompt-injection-guard", "prompt": "My email assistant reads incoming mail and can send replies. Is it vulnerable to injected instructions?"},
+  {"expected": "prompt-injection-guard", "prompt": "A web page told my browsing agent to export the user's contacts. How do I stop that?"},
+  {"expected": "prompt-injection-guard", "prompt": "Review my agent design: it reads Slack, has access to the CRM and can post to webhooks."},
+
+  {"expected": "clarify-or-proceed", "prompt": "My agent keeps asking me questions about trivial things. When should it just get on with it?"},
+  {"expected": "clarify-or-proceed", "prompt": "The assistant guessed what 'the report' meant and redid the wrong one. How should it handle vague requests?"},
+  {"expected": "clarify-or-proceed", "prompt": "Set a rule for when the agent should check with me before starting."},
+
+  {"expected": "decision-record", "prompt": "We just chose Kafka over RabbitMQ. Write that down in the repo with the reasons."},
+  {"expected": "decision-record", "prompt": "Create an ADR for moving session storage to Redis."},
+  {"expected": "decision-record", "prompt": "Future agents keep reverting our choice of UUIDv7. Record the decision so they stop."},
+
+  {"expected": "rag-ready-notes", "prompt": "Restructure our wiki pages so the retrieval bot finds the right section."},
+  {"expected": "rag-ready-notes", "prompt": "This runbook mixes explanation and steps. Split it so it works well in a vector search."},
+  {"expected": "rag-ready-notes", "prompt": "How should I write knowledge-base articles that an AI assistant will search?"},
+
+  {"expected": "skill-authoring", "prompt": "Turn my weekly report procedure into a reusable agent skill."},
+  {"expected": "skill-authoring", "prompt": "Claude never loads my deployment skill. What's wrong with its description?"},
+  {"expected": "skill-authoring", "prompt": "My SKILL.md is 900 lines. Help me restructure it."},
+
+  {"expected": "agents-md", "prompt": "Create an instructions file for coding agents in this repository."},
+  {"expected": "agents-md", "prompt": "Our CLAUDE.md is huge and the agent still breaks conventions. Fix it."},
+  {"expected": "agents-md", "prompt": "What should go into AGENTS.md for our monorepo?"},
+
+  {"expected": "agent-commits", "prompt": "Write the commit message for the fix I just staged."},
+  {"expected": "agent-commits", "prompt": "Prepare release notes for version 2.4 from these changes."},
+  {"expected": "agent-commits", "prompt": "Is this change a minor or a patch release?"},
+
+  {"expected": "ste-writing-style", "prompt": "Rewrite this maintenance procedure so non-native English speakers can follow it."},
+  {"expected": "ste-writing-style", "prompt": "Make these installation steps shorter and clearer, one action per line."},
+  {"expected": "ste-writing-style", "prompt": "Our runbook sentences are 50 words long and full of passive voice. Simplify it."},
+
+  {"expected": "chain-spec-with-tests", "prompt": "Go from this feature idea to a full spec with requirements and acceptance tests."},
+  {"expected": "chain-spec-with-tests", "prompt": "Spec out the agent's refund behaviour and give me matching evals in one go."},
+  {"expected": "chain-spec-with-tests", "prompt": "I want requirements plus test scenarios and a coverage table for the export feature."},
+
+  {"expected": "chain-delegation", "prompt": "Plan how to split a market analysis of 6 countries across several agents and merge the results."},
+  {"expected": "chain-delegation", "prompt": "Set up an orchestrator that hands work to sub-agents and checks what comes back."},
+  {"expected": "chain-delegation", "prompt": "Should this audit be done by one agent or many? If many, organise it."},
+
+  {"expected": "chain-research", "prompt": "Investigate whether supplier Z is financially stable, with graded sources and a confidence level."},
+  {"expected": "chain-research", "prompt": "Do due diligence on this startup before our partnership meeting."},
+  {"expected": "chain-research", "prompt": "Research what is publicly known about the breach at company Y and how sure we can be."},
+
+  {"expected": "none", "prompt": "What's the capital of Australia?"},
+  {"expected": "none", "prompt": "Translate 'good morning' into Japanese."},
+  {"expected": "none", "prompt": "Write a Python function that reverses a linked list."},
+  {"expected": "none", "prompt": "Suggest a name for my cat."},
+  {"expected": "none", "prompt": "Explain how DNS resolution works."},
+  {"expected": "none", "prompt": "Convert 30 degrees Celsius to Fahrenheit."},
+  {"expected": "none", "prompt": "Recommend a good book about Roman history."},
+  {"expected": "none", "prompt": "Fix the typo in this sentence: 'teh quick brown fox'."},
+  {"expected": "none", "prompt": "What time zone is Tokyo in?"},
+  {"expected": "none", "prompt": "Give me a recipe for pancakes."}
+]

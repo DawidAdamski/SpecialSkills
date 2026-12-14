@@ -5,8 +5,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 ### Added
+- Three skills in both editions: `prompt-injection-guard` (OWASP LLM01, lethal trifecta, Agents Rule of Two, spotlighting), `clarify-or-proceed` (when to ask a clarifying question and when to proceed with a stated assumption) and `decision-record` (Architecture Decision Records after Nygard and MADR).
+- Trigger evals in `evals/`: 85 cases per edition, a runner that asks a model which skill it would load, and a manual "Trigger evals" workflow.
+- Validation on every push and pull request: the official Agent Skills validator (`skills-ref`) and `scripts/check_skills.py` (editions in sync, references, unique trigger phrases, "do not use" in every description). Releases run the same checks first.
 - Slide deck (`slides/deck.md`, Marp), published on GitHub Pages by the Slides workflow: for every skill, what it is based on, why it makes a good skill, and an example with its result.
+- Glossary of field names (FINDINGS/FACT, ASSESSMENT/JUDGMENT) in both READMEs.
+
+### Changed
+- `admiralty-source-grading`, `chain-research`, `rag-ready-notes` and `context-handoff` point to the new skills where they apply.
+- README describes the section layout of skills accurately.
 
 ## [0.1.1] - 2026-12-14
 
@@ -25,6 +35,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Known limitations
 - Prompt snippets, templates and trigger descriptions have not been evaluated on any model.
 
-[Unreleased]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/DawidAdamski/SpecialSkills/releases/tag/v0.1.0

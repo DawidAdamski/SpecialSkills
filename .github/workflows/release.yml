@@ -49,6 +49,16 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Validate skills before release
+        if: steps.exists.outputs.exists == 'false'
+        run: |
+          pip install skills-ref==0.1.1
+          for dir in */ pl/*/; do
+            [ -f "$dir/SKILL.md" ] || continue
+            agentskills validate "$dir"
+          done
+          python -I scripts/check_skills.py
+
       - name: Build archives
         if: steps.exists.outputs.exists == 'false'
         run: bash scripts/build-release.sh "${{ steps.version.outputs.version }}"

@@ -26,7 +26,7 @@ NEXT STEP: <one concrete action>
 ```
 
 ## Rules
-1. Record decisions and rejected options. They are the first to be lost, and their absence breaks consistency.
+1. Record decisions and rejected options. They are the first to be lost, and their absence breaks consistency. Decisions that must outlive the task go into the repository as ADRs (`decision-record`).
 2. Details verbatim: paths, IDs, commands, version numbers. No "that file", "the bug".
 3. Pass on user approvals with their scope ("approved deleting 3 files in /tmp"), never as a general "the user agreed". An approval does not carry over to new actions.
 4. Do not copy tool output wholesale. Record the conclusion and where the full output lives.

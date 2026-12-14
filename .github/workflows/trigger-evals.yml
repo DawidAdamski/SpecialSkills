@@ -1,0 +1,43 @@
+name: Trigger evals
+
+# Runs evals/run_triggers.py against a model. Manual only, because it calls a paid API.
+# Setup: add the repository secret ANTHROPIC_API_KEY (Settings → Secrets and variables → Actions).
+
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Edition to test"
+        type: choice
+        options: [en, pl]
+        default: en
+      model:
+        description: "Model ID"
+        default: claude-sonnet-5-5
+      min_accuracy:
+        description: "Fail below this accuracy (0–1)"
+        default: "0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run trigger evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python -I evals/run_triggers.py \
+            --edition "${{ inputs.edition }}" \
+            --model "${{ inputs.model }}" \
+            --min-accuracy "${{ inputs.min_accuracy }}" \
+            | tee trigger-evals.txt
+          cat trigger-evals.txt >> "$GITHUB_STEP_SUMMARY"

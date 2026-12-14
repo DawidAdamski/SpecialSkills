@@ -1,0 +1,112 @@
+[
+  {"expected": "irreversible-action", "prompt": "Wyczyść bazę na stagingu i załaduj ją od nowa danymi z tests/data."},
+  {"expected": "irreversible-action", "prompt": "Wypuść wersję 3.2 serwisu płatności na produkcję."},
+  {"expected": "irreversible-action", "prompt": "Wyślij przypomnienie o fakturze do wszystkich 240 klientów z zaległościami."},
+
+  {"expected": "aviation-checklists", "prompt": "Ułóż listę rzeczy do sprawdzenia przed każdą migracją bazy."},
+  {"expected": "aviation-checklists", "prompt": "Dyżurni zapominają kroków przy odtwarzaniu z backupu. Daj im listę do odhaczania."},
+  {"expected": "aviation-checklists", "prompt": "Przygotuj krótką listę, którą zespół przechodzi przed mergem gałęzi release."},
+
+  {"expected": "two-challenge-pushback", "prompt": "Mój agent robi wszystko, co mu każę, nawet jak to ryzykowne. Jak ma się sprzeciwiać?"},
+  {"expected": "two-challenge-pushback", "prompt": "Zaprojektuj, jak asystent ma reagować, gdy użytkownik drugi raz upiera się przy czymś niebezpiecznym."},
+  {"expected": "two-challenge-pushback", "prompt": "Agent pięć razy kłócił się ze mną o wyłączenie reguły lintera. Chcę jasnego limitu sprzeciwów."},
+
+  {"expected": "agent-postmortem", "prompt": "Wczoraj bot usunął 40 zgłoszeń w Jirze, których nie powinien. Pomóż przeanalizować, jak do tego doszło."},
+  {"expected": "agent-postmortem", "prompt": "Opisz incydent, w którym automatyzacja obciążyła klienta dwa razy, bez szukania winnych."},
+  {"expected": "agent-postmortem", "prompt": "Agent wrzucił link do wewnętrznego dokumentu w publicznej odpowiedzi. Potrzebuję analizy przyczyn i działań."},
+
+  {"expected": "ears-requirements", "prompt": "Zamień te notatki o zachowaniu bota rezerwacyjnego na ponumerowane wymagania."},
+  {"expected": "ears-requirements", "prompt": "Opisz w formie wymagań, co agent ma robić, gdy wywołanie API się nie powiedzie."},
+  {"expected": "ears-requirements", "prompt": "Potrzebuję jednoznacznych wymagań dla limitera logowań."},
+
+  {"expected": "gherkin-evals", "prompt": "Stwórz scenariusze testowe sprawdzające, czy agent wsparcia eskaluje zwroty powyżej limitu."},
+  {"expected": "gherkin-evals", "prompt": "Zanim zmienię system prompt, chcę mieć zestaw testów regresji zachowania agenta."},
+  {"expected": "gherkin-evals", "prompt": "Napisz przypadki Given/When/Then dla asystenta onboardingu."},
+
+  {"expected": "rfc2119-keywords", "prompt": "Mój system prompt jest pełen WAŻNE i NIGDY wersalikami, a model za często odmawia. Uporządkuj reguły."},
+  {"expected": "rfc2119-keywords", "prompt": "Które z tych reguł agenta mają być bezwzględne, a które tylko domyślne?"},
+  {"expected": "rfc2119-keywords", "prompt": "Przepisz te instrukcje tak, żeby było jasne, co jest wymagane, a co opcjonalne."},
+
+  {"expected": "subagent-brief", "prompt": "Napisz opis zadania dla agenta pomocniczego, który zrobi audyt naszych modułów Terraform."},
+  {"expected": "subagent-brief", "prompt": "Przygotuj polecenie dla drugiego modelu, żeby sprawdził ceny GPU, a ja zajmę się resztą."},
+  {"expected": "subagent-brief", "prompt": "Co mam napisać subagentowi, żeby nie wychodził poza zakres?"},
+
+  {"expected": "bluf-report", "prompt": "W jakim formacie moje agenty robocze mają odsyłać wyniki?"},
+  {"expected": "bluf-report", "prompt": "Daj status migracji, którą prowadzisz od dwóch godzin."},
+  {"expected": "bluf-report", "prompt": "Podsumuj, co zrobiłeś w tym zadaniu, żebym mógł to szybko przejrzeć."},
+
+  {"expected": "context-handoff", "prompt": "Zbliżamy się do limitu kontekstu; zapisz notatkę, żeby następna sesja zaczęła dokładnie w tym miejscu."},
+  {"expected": "context-handoff", "prompt": "Kończę na dziś. Zostaw przekazanie dla jutrzejszej sesji."},
+  {"expected": "context-handoff", "prompt": "Ten refaktor dokończy inny agent. Napisz, co musi wiedzieć."},
+
+  {"expected": "sbar-escalation", "prompt": "Agent utknął, bo nie ma uprawnień do bucketa na prodzie. Jak ma mnie poprosić o decyzję?"},
+  {"expected": "sbar-escalation", "prompt": "Napisz wiadomość do szefa z pytaniem, czy możemy przesunąć wydanie, z opcjami."},
+  {"expected": "sbar-escalation", "prompt": "Ustal, jak agent ma przekazywać blokujący problem człowiekowi na dyżurze."},
+
+  {"expected": "minto-report", "prompt": "Napisz rekomendację dla zarządu, czy przechodzić z Jenkinsa na GitHub Actions."},
+  {"expected": "minto-report", "prompt": "Ułóż moje ustalenia o dostawcach w argumentację, którą zrozumie dyrektor finansowy."},
+  {"expected": "minto-report", "prompt": "Podziel problem wolnego onboardingu na części, które się nie nakładają."},
+
+  {"expected": "icd203-uncertainty", "prompt": "Jak prawdopodobne jest, że UE przesunie terminy AI Act? Daj skalibrowaną ocenę."},
+  {"expected": "icd203-uncertainty", "prompt": "Moi analitycy wszędzie piszą 'może' i 'być może'. Daj im stałą skalę prawdopodobieństwa."},
+  {"expected": "icd203-uncertainty", "prompt": "Oceń, czy główny konkurent wystartuje przed trzecim kwartałem, i powiedz, jak bardzo jesteś pewien."},
+
+  {"expected": "admiralty-source-grading", "prompt": "Mam sześć artykułów o awarii. Którym z nich można naprawdę wierzyć?"},
+  {"expected": "admiralty-source-grading", "prompt": "Oceń wiarygodność tych źródeł, zanim je zacytuję."},
+  {"expected": "admiralty-source-grading", "prompt": "Czy to twierdzenie z bloga o CVE jest gdzieś wiarygodnie potwierdzone?"},
+
+  {"expected": "prompt-injection-guard", "prompt": "Mój asystent czyta przychodzące maile i może na nie odpisywać. Czy da się go przejąć wstrzykniętymi poleceniami?"},
+  {"expected": "prompt-injection-guard", "prompt": "Strona kazała mojemu agentowi wyeksportować kontakty użytkownika. Jak to zablokować?"},
+  {"expected": "prompt-injection-guard", "prompt": "Przejrzyj projekt agenta: czyta Slacka, ma dostęp do CRM i może wysyłać webhooki."},
+
+  {"expected": "clarify-or-proceed", "prompt": "Agent ciągle dopytuje o drobiazgi. Kiedy ma po prostu działać?"},
+  {"expected": "clarify-or-proceed", "prompt": "Asystent zgadł, o który raport chodzi, i przerobił nie ten. Jak ma obsługiwać niejasne prośby?"},
+  {"expected": "clarify-or-proceed", "prompt": "Ustal regułę, kiedy agent ma się upewnić u mnie przed startem."},
+
+  {"expected": "decision-record", "prompt": "Właśnie wybraliśmy Kafkę zamiast RabbitMQ. Zapisz to w repo z uzasadnieniem."},
+  {"expected": "decision-record", "prompt": "Stwórz ADR dla przeniesienia sesji do Redisa."},
+  {"expected": "decision-record", "prompt": "Kolejne agenty cofają nasz wybór UUIDv7. Zapisz decyzję, żeby przestały."},
+
+  {"expected": "rag-ready-notes", "prompt": "Przebuduj strony wiki tak, żeby bot wyszukujący trafiał w dobrą sekcję."},
+  {"expected": "rag-ready-notes", "prompt": "Ten runbook miesza wyjaśnienia z krokami. Rozdziel go, żeby dobrze działał w wyszukiwaniu wektorowym."},
+  {"expected": "rag-ready-notes", "prompt": "Jak pisać artykuły do bazy wiedzy, którą będzie przeszukiwał asystent AI?"},
+
+  {"expected": "skill-authoring", "prompt": "Zamień moją procedurę cotygodniowego raportu w skill dla agenta."},
+  {"expected": "skill-authoring", "prompt": "Claude nigdy nie wczytuje mojego skilla do wdrożeń. Co jest nie tak z opisem?"},
+  {"expected": "skill-authoring", "prompt": "Mój SKILL.md ma 900 linii. Pomóż go przebudować."},
+
+  {"expected": "agents-md", "prompt": "Stwórz plik z instrukcjami dla agentów kodujących w tym repozytorium."},
+  {"expected": "agents-md", "prompt": "Nasz CLAUDE.md jest ogromny, a agent i tak łamie konwencje. Napraw to."},
+  {"expected": "agents-md", "prompt": "Co powinno trafić do AGENTS.md w naszym monorepo?"},
+
+  {"expected": "agent-commits", "prompt": "Napisz opis commita do poprawki, którą właśnie dodałem do stage."},
+  {"expected": "agent-commits", "prompt": "Przygotuj notatki do wydania 2.4 na podstawie tych zmian."},
+  {"expected": "agent-commits", "prompt": "Ta zmiana to wydanie minor czy patch?"},
+
+  {"expected": "ste-writing-style", "prompt": "Przepisz tę procedurę serwisową tak, żeby zrozumieli ją ludzie słabo znający angielski."},
+  {"expected": "ste-writing-style", "prompt": "Skróć i uprość te kroki instalacji, jedna czynność na linię."},
+  {"expected": "ste-writing-style", "prompt": "Zdania w runbooku mają po 50 słów i stronę bierną. Uprość to."},
+
+  {"expected": "chain-spec-with-tests", "prompt": "Od tego pomysłu na funkcję przejdź do pełnej specyfikacji z wymaganiami i testami akceptacyjnymi."},
+  {"expected": "chain-spec-with-tests", "prompt": "Rozpisz zachowanie agenta przy zwrotach i od razu daj pasujące evale."},
+  {"expected": "chain-spec-with-tests", "prompt": "Chcę wymagania, scenariusze testowe i tabelę pokrycia dla funkcji eksportu."},
+
+  {"expected": "chain-delegation", "prompt": "Zaplanuj, jak rozdzielić analizę rynku 6 krajów między kilka agentów i połączyć wyniki."},
+  {"expected": "chain-delegation", "prompt": "Zbuduj orkiestratora, który rozdaje pracę subagentom i sprawdza, co wraca."},
+  {"expected": "chain-delegation", "prompt": "Czy ten audyt ma robić jeden agent, czy kilka? Jeśli kilka, zorganizuj to."},
+
+  {"expected": "chain-research", "prompt": "Zbadaj, czy dostawca Z jest stabilny finansowo, z ocenionymi źródłami i poziomem pewności."},
+  {"expected": "chain-research", "prompt": "Zrób due diligence tego startupu przed spotkaniem o partnerstwie."},
+  {"expected": "chain-research", "prompt": "Ustal, co publicznie wiadomo o wycieku w firmie Y i na ile możemy być pewni."},
+
+  {"expected": "none", "prompt": "Jaka jest stolica Australii?"},
+  {"expected": "none", "prompt": "Przetłumacz 'dzień dobry' na japoński."},
+  {"expected": "none", "prompt": "Napisz funkcję w Pythonie, która odwraca listę jednokierunkową."},
+  {"expected": "none", "prompt": "Zaproponuj imię dla kota."},
+  {"expected": "none", "prompt": "Wyjaśnij, jak działa rozwiązywanie nazw DNS."},
+  {"expected": "none", "prompt": "Przelicz 30 stopni Celsjusza na Fahrenheita."},
+  {"expected": "none", "prompt": "Poleć dobrą książkę o historii Rzymu."},
+  {"expected": "none", "prompt": "Popraw literówkę w zdaniu: 'szybki brązowy lsi'."},
+  {"expected": "none", "prompt": "W jakiej strefie czasowej jest Tokio?"},
+  {"expected": "none", "prompt": "Podaj przepis na naleśniki."}
+]

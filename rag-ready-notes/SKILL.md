@@ -12,7 +12,7 @@ Classic documentation standards repeat one principle: **a unit that makes sense 
 - **Anthropic Contextual Retrieval**: a chunk without context ("revenue grew 3%") gets lost in retrieval. Adding 50–100 tokens of context to each chunk cut the failed-retrieval rate from 5.7% to 3.7%, and in the full pipeline with BM25 and reranking to 1.9% (−67%).
 
 ## Rules
-1. One type per note: explanation (concept), how-to (task), reference, tutorial - plus **decision** (a decision record; the author's addition, not part of Diátaxis or DITA). Do not mix instructions with explanation.
+1. One type per note: explanation (concept), how-to (task), reference, tutorial - plus **decision** (a decision record; the author's addition, not part of Diátaxis or DITA; for architecture decisions in a repo use `decision-record`). Do not mix instructions with explanation.
 2. The title names the subject ("NAS backup to B2 – procedure"), not "Notes 3".
 3. A 1–2 sentence summary at the top that makes sense without other notes: system name, period, owner.
 4. One H2 heading = one sub-topic. [synthesis] Author-set boundaries look like good cut points: in a comparison of 36 algorithmic strategies, paragraph grouping did best (nDCG@5 0.459) and fixed-size character splitting worst (0.244). The study did not test headings. Check whether your chunker splits on headings - if not, this rule does nothing for retrieval.

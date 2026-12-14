@@ -26,7 +26,7 @@ NEXT STEP: <one concrete action>
 ```
 
 ## Zasady
-1. Zapisz decyzje i odrzucone opcje. To one giną najpierw i to ich brak psuje spójność.
+1. Zapisz decyzje i odrzucone opcje. To one giną najpierw i to ich brak psuje spójność. Decyzje, które mają przetrwać zadanie, zapisz w repo jako ADR (`decision-record`).
 2. Szczegóły dosłownie: ścieżki, ID, komendy, numery wersji. Bez „ten plik”, „tamten błąd”.
 3. Zgody użytkownika przekazuj z ich zakresem („zgoda na usunięcie 3 plików z /tmp”), nigdy jako ogólne „użytkownik zgodził się”. Zgoda nie przechodzi na nowe akcje.
 4. Nie przenoś wyników narzędzi w całości. Zapisz wniosek i miejsce, gdzie leży pełny wynik.

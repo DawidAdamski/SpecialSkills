@@ -1,0 +1,43 @@
+name: Validate skills
+
+# Runs on every push and pull request:
+#   1. the official Agent Skills validator (skills-ref / `agentskills validate`) on every skill folder
+#   2. repository checks: editions in sync, references, trigger phrases (scripts/check_skills.py)
+#   3. a test build of the release archives
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install skills-ref
+        run: pip install skills-ref==0.1.1
+
+      - name: Validate with agentskills
+        run: |
+          status=0
+          for dir in */ pl/*/; do
+            [ -f "$dir/SKILL.md" ] || continue
+            agentskills validate "$dir" || status=1
+          done
+          exit $status
+
+      - name: Repository checks
+        run: python -I scripts/check_skills.py
+
+      - name: Test release build
+        run: bash scripts/build-release.sh 0.0.0-ci

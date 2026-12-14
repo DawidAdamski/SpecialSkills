@@ -12,7 +12,7 @@ Klasyczne standardy dokumentacji powtarzają jedną zasadę: **jednostka zrozumi
 - **Anthropic Contextual Retrieval**: fragment bez kontekstu („przychody wzrosły o 3%”) przepada w wyszukiwaniu. Dodanie do każdego fragmentu 50–100 tokenów kontekstu zmniejszyło odsetek nieudanych wyszukiwań z 5,7% do 3,7%, a w pełnym potoku z BM25 i rerankingiem do 1,9% (−67%).
 
 ## Zasady
-1. Jeden typ na notatkę: explanation (concept), how-to (task), reference, tutorial - oraz **decision** (rekord decyzji; dodatek autora, nie ma go w Diátaxis ani DITA). Nie mieszaj instrukcji z wyjaśnieniem.
+1. Jeden typ na notatkę: explanation (concept), how-to (task), reference, tutorial - oraz **decision** (rekord decyzji; dodatek autora, nie ma go w Diátaxis ani DITA; decyzje architektoniczne w repo zapisuj skillem `decision-record`). Nie mieszaj instrukcji z wyjaśnieniem.
 2. Tytuł nazywa temat („Backup NAS na B2 – procedura”), nie „Notatki 3”.
 3. Na górze 1–2 zdania streszczenia, zrozumiałe bez innych notatek: nazwa systemu, okres, właściciel.
 4. Jeden nagłówek H2 = jeden podtemat. [synteza] Granice wyznaczone przez autora wyglądają na dobre miejsca cięcia: w porównaniu 36 strategii algorytmicznych najlepiej wypadło grupowanie akapitów (nDCG@5 0,459), najgorzej cięcie po stałej liczbie znaków (0,244). Badanie nie testowało nagłówków. Sprawdź, czy Twój chunker tnie po nagłówkach - jeśli nie, ta reguła nic nie da w wyszukiwaniu.
