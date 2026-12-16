@@ -12,6 +12,8 @@ Usage:
   ANTHROPIC_API_KEY=... python evals/run_triggers.py --edition en
   python evals/run_triggers.py --edition pl --model claude-sonnet-5-5 --limit 20
   python evals/run_triggers.py --edition en --dry-run      # no API calls, checks the plumbing
+  python evals/run_triggers.py --edition en --export-input run/en_input.md   # write the router input for an external model
+  python evals/run_triggers.py --edition en --answers run/en_answers.json    # score answers produced elsewhere
 
 Exit code 1 if overall accuracy is below --min-accuracy (default 0.0, i.e. report only).
 """
@@ -104,6 +106,9 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="run only the first N cases")
     ap.add_argument("--dry-run", action="store_true", help="use an offline keyword router instead of the API")
     ap.add_argument("--min-accuracy", type=float, default=0.0)
+    ap.add_argument("--answers", help="JSON list of skill names (one per case, same order) produced elsewhere; no API calls")
+    ap.add_argument("--export-input", help="write the skill catalog and the unlabelled requests to this file and exit")
+    ap.add_argument("--label", default="", help="name of the router shown in the report (with --answers)")
     args = ap.parse_args()
 
     skills = load_skills(args.edition)
@@ -117,16 +122,31 @@ def main() -> int:
         print(f"Cases expect unknown skills: {sorted(unknown)}", file=sys.stderr)
         return 2
 
+    catalog = "\n".join(f"- {n}: {d}" for n, d in skills.items())
+    if args.export_input:
+        lines = ["# Skill catalog", "", catalog, "", "# Requests", ""]
+        lines += [f"{i}. {c['prompt']}" for i, c in enumerate(cases, 1)]
+        Path(args.export_input).write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print(f"Wrote {len(cases)} requests to {args.export_input}")
+        return 0
+    answers = None
+    if args.answers:
+        answers = json.loads(Path(args.answers).read_text(encoding="utf-8"))
+        if len(answers) != len(cases):
+            print(f"Expected {len(cases)} answers, got {len(answers)}", file=sys.stderr)
+            return 2
+
     api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not args.dry_run and not api_key:
+    if not args.dry_run and answers is None and not api_key:
         print("Set ANTHROPIC_API_KEY or use --dry-run.", file=sys.stderr)
         return 2
 
-    catalog = "\n".join(f"- {n}: {d}" for n, d in skills.items())
     hits, expected_count, picked = Counter(), Counter(), Counter()
     misses = []
     for i, case in enumerate(cases, 1):
-        if args.dry_run:
+        if answers is not None:
+            answer = str(answers[i - 1])
+        elif args.dry_run:
             answer = dry_run_router(case["prompt"], skills)
         else:
             answer = ask_model(ROUTER_PROMPT.format(catalog=catalog, request=case["prompt"]), args.model, api_key)
@@ -142,7 +162,7 @@ def main() -> int:
 
     total = len(cases)
     correct = sum(hits.values())
-    print(f"\nEdition: {args.edition} | model: {'dry-run' if args.dry_run else args.model} | cases: {total}")
+    print(f"\nEdition: {args.edition} | model: {args.label or 'external answers' if answers is not None else ('dry-run' if args.dry_run else args.model)} | cases: {total}")
     print(f"Accuracy: {correct}/{total} = {correct / total:.0%}\n")
     print(f"{'skill':28} {'recall':>8} {'false triggers':>15}")
     for name in sorted(names | {"none"}):

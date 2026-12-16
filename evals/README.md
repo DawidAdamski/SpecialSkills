@@ -8,7 +8,8 @@ A skill only helps if it is loaded for the right request and stays out of the wr
 |---|---|
 | `triggers.en.json` | 85 cases for the English edition: 3 realistic requests per skill, worded differently from the trigger phrases, plus 10 requests that should load no skill |
 | `triggers.pl.json` | The same 85 cases in Polish, for the `pl/` edition |
-| `run_triggers.py` | Runner (Python standard library only) |
+| `run_triggers.py` | Runner (Python standard library only): API mode, `--answers` for answers produced elsewhere, `--export-input`, `--dry-run` |
+| `results/` | Published runs with their method and limitations |
 
 Each case is `{"expected": "<skill-name or none>", "prompt": "<user request>"}`.
 
@@ -37,6 +38,27 @@ On GitHub: **Actions → Trigger evals → Run workflow**, after adding the `ANT
 - **False triggers** for a skill: its description is too broad or overlaps a sibling — narrow it and add a "Do not use for … (other-skill)" sentence.
 - **Misses between two skills**: the boundary between them is unclear — fix both descriptions, not just one.
 
-## Status
+## Results
 
-The cases and the runner are new in 0.2.0. No model results have been published yet.
+| Date | Edition | Router | Accuracy | Report |
+|---|---|---|---|---|
+| 2026-12-16 | en | Claude Sonnet (separate agent, one batch) | 85/85 (100%) | [results/2026-12-16-en.md](results/2026-12-16-en.md) |
+| 2026-12-16 | pl | Claude Sonnet (separate agent, one batch) | 85/85 (100%) | [results/2026-12-16-pl.md](results/2026-12-16-pl.md) |
+
+**How to read this.** A perfect score shows that, for these cases, the descriptions are clearly separable for one model. It does not show that the skills trigger reliably in real use:
+- the requests were written by the same author as the descriptions, so they may share vocabulary;
+- each case has one clear expected answer; real requests are often ambiguous or match two skills;
+- the router saw all 85 requests in one batch and could compare them; the API mode asks one request at a time;
+- one model only, one run, no variance measured.
+
+Next useful steps: harder near-miss cases written by someone else, per-request API runs (`run_triggers.py` without `--answers`), and other models.
+
+## Running with an external model
+
+If you have no API key in the environment, you can still use any model:
+
+```bash
+python evals/run_triggers.py --edition en --export-input run/en_input.md   # catalog + unlabelled requests
+# give run/en_input.md to the model, ask for a JSON array of 85 skill names (or "none") in order
+python evals/run_triggers.py --edition en --answers run/en_answers.json --label "my model"
+```
