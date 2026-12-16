@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
 ### Added
 - First trigger-eval results (`evals/results/`): 85/85 for both editions with Claude Sonnet as router, with the method and its limitations.
 - `run_triggers.py --export-input` and `--answers` to run the evals with a model outside the API mode.
@@ -44,7 +46,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Known limitations
 - Prompt snippets, templates and trigger descriptions have not been evaluated on any model.
 
-[Unreleased]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/DawidAdamski/SpecialSkills/releases/tag/v0.1.0
