@@ -1,6 +1,6 @@
 ---
 name: chain-delegation
-description: Łańcuch delegowania pracy do wielu subagentów - decyzja czy delegować, podział MECE, briefy z odziedziczonymi granicami, jeden format zwrotu, odbiór z kontrolą faktów, synteza i eskalacja przy blokadzie. Użyj przy "rozdziel to na agentów", "zaprojektuj system wieloagentowy", "orkiestrator i subagenci", "deleguj i zbierz wyniki", "multi-agent workflow". Nie używaj do napisania pojedynczego polecenia dla jednego subagenta (subagent-brief).
+description: Łańcuch delegowania pracy do wielu subagentów - decyzja czy delegować, podział MECE, briefy z odziedziczonymi granicami, jeden format zwrotu, odbiór z kontrolą faktów, synteza i eskalacja przy blokadzie. Użyj przy "rozdziel to na agentów", "zaprojektuj system wieloagentowy", "orkiestrator i subagenci", "deleguj i zbierz wyniki", "multi-agent workflow". Nie używaj do napisania pojedynczego polecenia dla jednego subagenta (subagent-brief) ani do wyboru formatu, w jakim subagenci odsyłają wyniki (bluf-report).
 license: MIT
 ---
 

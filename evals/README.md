@@ -44,12 +44,16 @@ On GitHub: **Actions → Trigger evals → Run workflow**, after adding the `ANT
 |---|---|---|---|---|
 | 2026-12-16 | en | Claude Sonnet (separate agent, one batch) | 85/85 (100%) | [results/2026-12-16-en.md](results/2026-12-16-en.md) |
 | 2026-12-16 | pl | Claude Sonnet (separate agent, one batch) | 85/85 (100%) | [results/2026-12-16-pl.md](results/2026-12-16-pl.md) |
+| 2026-12-16 | en | Qwen4-35B-A3B, 4-bit, local (one batch) | 84/85 (99%); 85/85 after a fix | [results/2026-12-16-qwen4-en.md](results/2026-12-16-qwen4-en.md) |
+| 2026-12-16 | pl | Qwen4-35B-A3B, 4-bit, local (one batch) | 85/85 (100%) | [results/2026-12-16-qwen4-pl.md](results/2026-12-16-qwen4-pl.md) |
 
 **How to read this.** A perfect score shows that, for these cases, the descriptions are clearly separable for one model. It does not show that the skills trigger reliably in real use:
 - the requests were written by the same author as the descriptions, so they may share vocabulary;
 - each case has one clear expected answer; real requests are often ambiguous or match two skills;
 - the router saw all 85 requests in one batch and could compare them; the API mode asks one request at a time;
-- one model only, one run, no variance measured.
+- two models (Sonnet, and a local Qwen4 35B-A3B), one run each, no variance measured.
+
+The one miss so far (Qwen4, en) pointed at a real overlap: `chain-delegation` mentioned "one return format" without excluding the report format itself, which belongs to `bluf-report`. Its description now excludes it.
 
 Next useful steps: harder near-miss cases written by someone else, per-request API runs (`run_triggers.py` without `--answers`), and other models.
 

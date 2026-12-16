@@ -1,6 +1,6 @@
 ---
 name: chain-delegation
-description: A chain for delegating work to several subagents - deciding whether to delegate, a MECE split, briefs with inherited limits, one return format, intake with a fact check, synthesis, and escalation when blocked. Use when asked to "split this across agents", "design a multi-agent system", "orchestrator and subagents", "delegate and collect the results", "multi-agent workflow". Do not use for writing a single brief for one subagent (subagent-brief).
+description: A chain for delegating work to several subagents - deciding whether to delegate, a MECE split, briefs with inherited limits, one return format, intake with a fact check, synthesis, and escalation when blocked. Use when asked to "split this across agents", "design a multi-agent system", "orchestrator and subagents", "delegate and collect the results", "multi-agent workflow". Do not use for writing a single brief for one subagent (subagent-brief) or for choosing the format subagents report back in (bluf-report).
 license: MIT
 ---
 

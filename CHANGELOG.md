@@ -9,6 +9,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - First trigger-eval results (`evals/results/`): 85/85 for both editions with Claude Sonnet as router, with the method and its limitations.
 - `run_triggers.py --export-input` and `--answers` to run the evals with a model outside the API mode.
 - `slides/README.md` with local build instructions.
+- Trigger-eval results with a local open-weights router (Qwen4-35B-A3B, 4-bit): 84/85 en, 85/85 pl.
+
+### Changed
+- `chain-delegation`: the description now sends "what format should subagents report in" to `bluf-report`. Found by the Qwen4 eval run.
 
 ## [0.2.0] - 2026-12-14
 
