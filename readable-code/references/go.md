@@ -7,6 +7,7 @@
 
 ## What check.py runs
 `gofmt -e`, `gofmt -l`, `go vet`; in a module also `golangci-lint` when installed.
+Limits it checks: the `funlen`, `nestif` and `gocyclo` defaults or the project's settings (`funlen`: 60 lines, 40 statements); not locals.
 
 ## Rules that matter in review
 - gofmt decides the layout.

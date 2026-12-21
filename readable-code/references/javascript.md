@@ -6,6 +6,7 @@
 
 ## What check.py runs
 `node --check` (`.jsx` through `tsc`), ESLint (project config, else a small built-in rule set), Prettier when the project configures it.
+Limits it checks: function length in lines, nesting, complexity; not locals.
 
 ## Rules that matter in review
 - `const`, then `let`; never `var`.

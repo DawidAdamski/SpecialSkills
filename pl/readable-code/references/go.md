@@ -7,6 +7,7 @@
 
 ## Co uruchamia check.py
 `gofmt -e`, `gofmt -l`, `go vet`; w module także `golangci-lint`, jeśli jest.
+Sprawdzane limity: domyślne `funlen`, `nestif`, `gocyclo` albo ustawienia projektu (`funlen`: 60 linii, 40 instrukcji); zmiennych lokalnych nie.
 
 ## Zasady ważne przy review
 - O układzie decyduje gofmt.

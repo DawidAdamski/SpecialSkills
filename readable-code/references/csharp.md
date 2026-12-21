@@ -6,6 +6,7 @@
 
 ## What check.py runs
 `dotnet build` with code style analyzers, then `dotnet format --verify-no-changes`. A single file is wrapped in a temporary project.
+Limits it checks: none; check length, nesting and locals by eye.
 
 ## Rules that matter in review
 - `PascalCase` for types and members, `camelCase` for locals and parameters.

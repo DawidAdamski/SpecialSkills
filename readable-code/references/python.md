@@ -6,7 +6,9 @@
 - PEP 484 (type hints): https://peps.python.org/pep-0484/
 
 ## What check.py runs
-`compile()`, `ruff format --check`, `ruff check`, `mypy`. Readability warnings: complexity, function length, nesting.
+`compile()`, `ruff format --check`, `ruff check`, `mypy`.
+Ruff and mypy use the project's configuration and exclusions; without a mypy config, missing imports are ignored.
+Limits it checks: function length in lines, locals (parameters do not count), complexity, nesting.
 
 ## Rules that matter in review
 - Type hints on public functions; a docstring says what the function does.

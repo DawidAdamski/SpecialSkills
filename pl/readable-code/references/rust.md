@@ -7,6 +7,7 @@
 
 ## Co uruchamia check.py
 W projekcie Cargo: `cargo check`, `cargo fmt --check`, `cargo clippy -D warnings`. Pojedynczy plik: `rustc -D warnings`, `rustfmt --check`.
+Sprawdzane limity: Clippy `too_many_lines` (domyślnie 100 linii, nie 60) i `cognitive_complexity`; zagnieżdżenia i zmiennych lokalnych nie.
 
 ## Zasady ważne przy review
 - Zwracaj `Result` i używaj `?`. Bez `unwrap()` w kodzie bibliotecznym.

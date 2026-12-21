@@ -6,6 +6,7 @@
 
 ## What check.py runs
 `javac -Xlint:all`; `google-java-format` and `checkstyle` when installed. Projects with dependencies need `--classpath`, or use the Maven or Gradle build.
+Limits it checks: only what the checkstyle configuration asks for; the default Google one has no function length limit.
 
 ## Rules that matter in review
 - Braces on every `if`, `for` and `while`.

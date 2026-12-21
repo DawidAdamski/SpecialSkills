@@ -6,6 +6,7 @@
 
 ## What check.py runs
 `g++ -std=c++20 -Wall -Wextra -Wpedantic -fsyntax-only`, `clang-tidy` (bugprone, analyzer, Core Guidelines), `clang-format` when the project has `.clang-format`. A project `.clang-tidy` replaces the default checks.
+Limits it checks: function length in lines, locals, nesting, cognitive complexity.
 
 ## Rules that matter in review
 - RAII owns every resource. No naked `new` or `delete`.

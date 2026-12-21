@@ -6,7 +6,9 @@
 - PEP 484 (type hints): https://peps.python.org/pep-0484/
 
 ## Co uruchamia check.py
-`compile()`, `ruff format --check`, `ruff check`, `mypy`. Ostrzeżenia czytelności: złożoność, długość funkcji, zagnieżdżenia.
+`compile()`, `ruff format --check`, `ruff check`, `mypy`.
+Ruff i mypy używają konfiguracji i wykluczeń projektu; bez konfiguracji mypy brakujące importy są pomijane.
+Sprawdzane limity: długość funkcji w liniach, zmienne lokalne (bez parametrów), złożoność, zagnieżdżenie.
 
 ## Zasady ważne przy review
 - Type hinty w publicznych funkcjach; docstring mówi, co funkcja robi.

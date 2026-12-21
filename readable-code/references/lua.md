@@ -6,6 +6,7 @@
 
 ## What check.py runs
 `luac -p`, `luacheck`, `stylua --check` when the project has `stylua.toml`. Set the Lua version and globals in `.luacheckrc`.
+Limits it checks: cyclomatic complexity and line width; not function length, nesting or locals.
 
 ## Rules that matter in review
 - `local` for everything that does not have to be global.

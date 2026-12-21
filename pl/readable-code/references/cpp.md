@@ -6,6 +6,7 @@
 
 ## Co uruchamia check.py
 `g++ -std=c++20 -Wall -Wextra -Wpedantic -fsyntax-only`, `clang-tidy` (bugprone, analyzer, Core Guidelines), `clang-format`, gdy projekt ma `.clang-format`. `.clang-tidy` z projektu zastępuje domyślne reguły.
+Sprawdzane limity: długość funkcji w liniach, zmienne lokalne, zagnieżdżenie, złożoność kognitywna.
 
 ## Zasady ważne przy review
 - Każdym zasobem zarządza RAII. Bez gołych `new` i `delete`.

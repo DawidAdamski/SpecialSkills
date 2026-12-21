@@ -6,6 +6,7 @@
 
 ## Co uruchamia check.py
 `luac -p`, `luacheck`, `stylua --check`, gdy projekt ma `stylua.toml`. Wersję Lua i globale ustaw w `.luacheckrc`.
+Sprawdzane limity: złożoność cyklomatyczna i długość linii; długości funkcji, zagnieżdżenia i zmiennych lokalnych nie.
 
 ## Zasady ważne przy review
 - `local` dla wszystkiego, co nie musi być globalne.

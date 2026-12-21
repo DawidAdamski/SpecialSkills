@@ -7,6 +7,7 @@
 
 ## Co uruchamia check.py
 `tsc --noEmit` (z `tsconfig.json` projektu, inaczej `--strict`), ESLint i Prettier, gdy projekt je konfiguruje.
+Sprawdzane limity: długość funkcji w liniach, zagnieżdżenie, złożoność (gdy jest konfiguracja ESLint); zmiennych lokalnych nie.
 
 ## Zasady ważne przy review
 - `strict` włączony.

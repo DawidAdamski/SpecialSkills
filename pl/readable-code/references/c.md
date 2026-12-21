@@ -7,6 +7,7 @@
 
 ## Co uruchamia check.py
 `gcc -std=c89 -Wall -Wextra -Wpedantic -fsyntax-only`, `clang-tidy`, `clang-format`, gdy projekt ma `.clang-format`.
+Sprawdzane limity: długość funkcji w liniach, zmienne lokalne, zagnieżdżenie, złożoność kognitywna.
 
 ## Zasady ważne przy review
 - C89: deklaracje na początku bloku, komentarze `/* */`, bez `snprintf` i `stdint.h`.

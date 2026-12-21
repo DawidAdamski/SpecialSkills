@@ -17,13 +17,18 @@ It runs the standard tools of each language and reports one line per step:
 Exit code: 0 = no failures, 1 = at least one FAIL, 2 = no result
 (no source files, a syntax check was skipped, or --strict and any SKIP).
 
-Warning: cargo, dotnet, eslint and prettier execute code from the project
-(build scripts, config files). Run this only on code you trust.
+Run it inside the project's environment (for example with its virtualenv
+active), so that the tools see the project's versions and dependencies.
+
+Warning: cargo, dotnet, eslint, prettier and mypy (through plugins) execute
+code from the project. Run this only on code you trust.
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
+import configparser
 import os
 import re
 import shutil
@@ -72,22 +77,33 @@ IGNORED_DIRS = {
 # Limits follow the Linux kernel coding style: short functions, shallow nesting.
 MAX_LINES, MAX_DEPTH, MAX_LOCALS, MAX_COMPLEXITY = 60, 3, 10, 10
 MAX_OUTPUT_LINES = 30
+# Lines in which a tool says how much it found. They survive truncation.
+SUMMARY = re.compile(
+    r"^(Found \d+ |\d+ files? would be |✖ \d+ problems?|\d+ warnings? .*generated)"
+)
 TIMEOUT_S = 600
 
 
 @dataclass
 class Report:
     rows: list[tuple[str, str, str]] = field(default_factory=list)
+    max_lines: int = MAX_OUTPUT_LINES  # 0 = print everything
 
     def add(self, status: str, step: str, detail: str = "") -> None:
         self.rows.append((status, step, detail))
         print(f"{status:<5} {step}")
         if detail:
             lines = detail.strip().splitlines()
-            for line in lines[:MAX_OUTPUT_LINES]:
+            limit = self.max_lines or len(lines)
+            for line in lines[:limit]:
                 print(f"      {line}")
-            if len(lines) > MAX_OUTPUT_LINES:
-                print(f"      ... {len(lines) - MAX_OUTPUT_LINES} more lines")
+            if len(lines) > limit:
+                print(
+                    f"      ... {len(lines) - limit} more of {len(lines)} lines"
+                    " (--max-lines 0 prints all)"
+                )
+                for line in filter(SUMMARY.match, lines[limit:]):
+                    print(f"      {line}")
 
     def run(
         self,
@@ -167,6 +183,203 @@ def names(files: list[Path]) -> list[str]:
     return [str(f) for f in files]
 
 
+def ruff_selection(ruff: str, files: list[Path]) -> list[Path]:
+    """Drop the files that the project's ruff configuration excludes."""
+    command = [ruff, "check", "--show-files", "--force-exclude", *names(files)]
+    code, out = execute(command)
+    if code != 0:  # broken configuration: let the real steps report it
+        return files
+    kept = {Path(line).resolve() for line in out.splitlines() if line.endswith(".py")}
+    return [f for f in files if f in kept]
+
+
+def scope_nodes(function: ast.AST):
+    """Walk the body of a function, without nested functions and classes."""
+    inner = (
+        ast.FunctionDef,
+        ast.AsyncFunctionDef,
+        ast.ClassDef,
+        ast.Lambda,
+        ast.ListComp,
+        ast.SetComp,
+        ast.DictComp,
+        ast.GeneratorExp,
+    )
+    stack = list(ast.iter_child_nodes(function))
+    while stack:
+        node = stack.pop()
+        if not isinstance(node, inner):
+            yield node
+            stack.extend(ast.iter_child_nodes(node))
+
+
+def local_names(function: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
+    """Names that a function binds itself. Parameters do not count."""
+    bound: set[str] = set()
+    outer: set[str] = set()
+    for node in scope_nodes(function):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
+            bound.add(node.id)
+        elif isinstance(node, ast.ExceptHandler) and node.name:
+            bound.add(node.name)
+        elif isinstance(node, (ast.Global, ast.Nonlocal)):
+            outer.update(node.names)
+    args = function.args
+    every = [*args.posonlyargs, *args.args, *args.kwonlyargs, args.vararg, args.kwarg]
+    return bound - outer - {arg.arg for arg in every if arg} - {"_"}
+
+
+def check_python_size(files: list[Path], report: Report) -> None:
+    """Function length in lines and the number of locals. Ruff has neither limit."""
+    findings: list[str] = []
+    long_functions = crowded = 0
+    for path in files:
+        for node in ast.walk(ast.parse(path.read_bytes())):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            where = f"{path}:{node.lineno}: {node.name}()"
+            lines = (node.end_lineno or node.lineno) - node.lineno + 1
+            if lines > MAX_LINES:
+                long_functions += 1
+                findings.append(f"{where} has {lines} lines (limit {MAX_LINES})")
+            count = len(local_names(node))
+            if count > MAX_LOCALS:
+                crowded += 1
+                findings.append(f"{where} has {count} locals (limit {MAX_LOCALS})")
+    total = (
+        f"Found {long_functions} function(s) over {MAX_LINES} lines and "
+        f"{crowded} with more than {MAX_LOCALS} locals"
+    )
+    report.add(
+        "WARN" if findings else "PASS",
+        "python size (lines, locals)",
+        "\n".join([total, *findings]) if findings else "",
+    )
+
+
+def check_ruff(files: list[Path], report: Report) -> list[Path]:
+    """Run ruff. Return the files that the project does not exclude."""
+    ruff = which("ruff")
+    if not ruff:
+        report.add("SKIP", "python format, lint, readability (ruff not installed)")
+        return files
+    kept = ruff_selection(ruff, files)
+    if len(kept) < len(files):
+        report.add(
+            "N/A", f"python: {len(files) - len(kept)} file(s) excluded by ruff config"
+        )
+    if not kept:
+        return kept
+    options = ["--force-exclude", *names(kept)]
+    report.run("python format (ruff)", [ruff, "format", "--check", *options])
+    report.run(
+        "python lint (ruff)", [ruff, "check", "--output-format=concise", *options]
+    )
+    report.run(
+        "python readability (complexity, nesting)",
+        [
+            ruff,
+            "check",
+            "--preview",
+            "--output-format=concise",
+            "--select=C901,PLR1702",
+            f"--config=lint.mccabe.max-complexity={MAX_COMPLEXITY}",
+            f"--config=lint.pylint.max-nested-blocks={MAX_DEPTH}",
+            *options,
+        ],
+        fail="WARN",
+    )
+    return kept
+
+
+def mypy_section(config: Path) -> dict | None:
+    """The mypy settings of one config file, or None if it has none."""
+    if config.suffix == ".toml":
+        try:
+            import tomllib
+        except ImportError:  # Python < 3.11: take the file at its word
+            text = config.read_text(errors="replace")
+            return {} if "[tool.mypy" in text else None
+        try:
+            data = tomllib.loads(config.read_text(encoding="utf-8"))
+        except (tomllib.TOMLDecodeError, UnicodeDecodeError):
+            return None
+        return data.get("tool", {}).get("mypy")
+    parser = configparser.ConfigParser(interpolation=None)
+    try:
+        parser.read(config, encoding="utf-8")
+    except (configparser.Error, UnicodeDecodeError):
+        return None
+    if parser.has_section("mypy"):
+        return dict(parser["mypy"])
+    return {} if config.name.endswith("mypy.ini") else None
+
+
+def mypy_config(folder: Path) -> tuple[Path, dict] | None:
+    """Find the closest mypy configuration at or above a folder."""
+    for parent in [folder, *folder.parents]:
+        for name in ("mypy.ini", ".mypy.ini", "pyproject.toml", "setup.cfg"):
+            config = parent / name
+            section = mypy_section(config) if config.is_file() else None
+            if section is not None:
+                return config, section
+    return None
+
+
+def mypy_excluded(path: Path, root: Path, section: dict) -> bool:
+    """mypy ignores `exclude` for files named on the command line, so apply it."""
+    patterns = section.get("exclude", [])
+    if isinstance(patterns, str):
+        patterns = [patterns.strip()]
+    try:
+        relative = path.relative_to(root).as_posix()
+        return any(p and re.search(p, relative) for p in patterns)
+    except (ValueError, re.error):
+        return False
+
+
+def check_mypy(files: list[Path], report: Report) -> None:
+    mypy = which("mypy")
+    if not mypy:
+        report.add("SKIP", "python types (mypy not installed)")
+        return
+    groups: dict[Path | None, list[Path]] = {}
+    sections: dict[Path, dict] = {}
+    for path in files:
+        found = mypy_config(path.parent)
+        if found:
+            sections[found[0]] = found[1]
+        groups.setdefault(found[0] if found else None, []).append(path)
+    for config, group in groups.items():
+        run_mypy(mypy, config, sections.get(config) if config else None, group, report)
+
+
+def run_mypy(
+    mypy: str,
+    config: Path | None,
+    section: dict | None,
+    files: list[Path],
+    report: Report,
+) -> None:
+    """Run mypy once, with the project's configuration if there is one."""
+    with tempfile.TemporaryDirectory() as cache:
+        command = [mypy, f"--cache-dir={cache}"]
+        if config is None:
+            report.run(
+                "python types (mypy, no project config, missing imports ignored)",
+                [*command, "--ignore-missing-imports", *names(files)],
+            )
+            return
+        root = config.parent
+        kept = [f for f in files if not mypy_excluded(f, root, section or {})]
+        if kept:
+            report.run(
+                f"python types (mypy, {config.name})",
+                [*command, f"--config-file={config}", *names(kept)],
+                cwd=root,
+            )
+
+
 def check_python(files: list[Path], report: Report, args: argparse.Namespace) -> None:
     errors = []
     for path in files:
@@ -180,41 +393,11 @@ def check_python(files: list[Path], report: Report, args: argparse.Namespace) ->
     )
     if errors:
         return
-    ruff = which("ruff")
-    if ruff:
-        report.run("python format (ruff)", [ruff, "format", "--check", *names(files)])
-        report.run("python lint (ruff)", [ruff, "check", *names(files)])
-        report.run(
-            "python readability",
-            [
-                ruff,
-                "check",
-                "--preview",
-                "--output-format=concise",
-                "--select=C901,PLR0915,PLR1702",
-                f"--config=lint.mccabe.max-complexity={MAX_COMPLEXITY}",
-                f"--config=lint.pylint.max-statements={MAX_LINES}",
-                f"--config=lint.pylint.max-nested-blocks={MAX_DEPTH}",
-                *names(files),
-            ],
-            fail="WARN",
-        )
-    else:
-        report.add("SKIP", "python format, lint, readability (ruff not installed)")
-    mypy = which("mypy")
-    if mypy:
-        with tempfile.TemporaryDirectory() as cache:
-            report.run(
-                "python types (mypy)",
-                [
-                    mypy,
-                    "--ignore-missing-imports",
-                    f"--cache-dir={cache}",
-                    *names(files),
-                ],
-            )
-    else:
-        report.add("SKIP", "python types (mypy not installed)")
+    kept = check_ruff(files, report)
+    if not kept:
+        return
+    check_python_size(kept, report)
+    check_mypy(kept, report)
 
 
 def check_go(files: list[Path], report: Report, args: argparse.Namespace) -> None:
@@ -232,23 +415,27 @@ def check_go(files: list[Path], report: Report, args: argparse.Namespace) -> Non
     for path in files:
         packages.setdefault(path.parent, []).append(path)
     for folder, group in packages.items():
-        in_module = find_up(folder, "go.mod") is not None
-        target = ["."] if in_module else [f.name for f in group]
-        report.run(f"go vet ({folder})", [go, "vet", *target], cwd=folder)
-        lint = which("golangci-lint")
-        if lint and in_module:
-            report.run(f"go lint ({folder})", [lint, "run", "."], cwd=folder)
-            report.run(
-                f"go readability ({folder})",
-                [lint, "run", "--enable=funlen,nestif,gocyclo", "."],
-                cwd=folder,
-                fail="WARN",
-            )
-        else:
-            report.add(
-                "SKIP" if in_module else "N/A",
-                f"go lint ({folder}): golangci-lint needs a module and an installation",
-            )
+        check_go_package(go, folder, group, report)
+
+
+def check_go_package(go: str, folder: Path, files: list[Path], report: Report) -> None:
+    in_module = find_up(folder, "go.mod") is not None
+    target = ["."] if in_module else [f.name for f in files]
+    report.run(f"go vet ({folder})", [go, "vet", *target], cwd=folder)
+    lint = which("golangci-lint")
+    if lint and in_module:
+        report.run(f"go lint ({folder})", [lint, "run", "."], cwd=folder)
+        report.run(
+            f"go readability ({folder})",
+            [lint, "run", "--enable=funlen,nestif,gocyclo", "."],
+            cwd=folder,
+            fail="WARN",
+        )
+    else:
+        report.add(
+            "SKIP" if in_module else "N/A",
+            f"go lint ({folder}): golangci-lint needs a module and an installation",
+        )
 
 
 def check_rust(files: list[Path], report: Report, args: argparse.Namespace) -> None:
@@ -390,15 +577,8 @@ def check_c_format(files: list[Path], report: Report, language: str) -> None:
         report.add("SKIP", f"{language} format (clang-format not installed)")
 
 
-def check_c_tidy(
-    files: list[Path], report: Report, flags: list[str], language: str
-) -> None:
-    tidy = which("clang-tidy")
-    if not tidy:
-        report.add(
-            "SKIP", f"{language} lint and readability (clang-tidy not installed)"
-        )
-        return
+def tidy_settings(language: str) -> tuple[list[str], str]:
+    """Default lint checks and the readability configuration for clang-tidy."""
     checks = [
         "-*",
         "clang-analyzer-*",
@@ -427,6 +607,19 @@ def check_c_tidy(
         "{Checks: '-*,readability-function-size,"
         f"readability-function-cognitive-complexity', CheckOptions: {{{limits}}}}}"
     )
+    return checks, readability
+
+
+def check_c_tidy(
+    files: list[Path], report: Report, flags: list[str], language: str
+) -> None:
+    tidy = which("clang-tidy")
+    if not tidy:
+        report.add(
+            "SKIP", f"{language} lint and readability (clang-tidy not installed)"
+        )
+        return
+    checks, readability = tidy_settings(language)
     failures, notes = [], []
     for path in files:
         own = (
@@ -434,8 +627,7 @@ def check_c_tidy(
             if find_up(path.parent, ".clang-tidy")
             else [f"--checks={','.join(checks)}"]
         )
-        lang_flag = ["-xc" if language == "c" else "-xc++"]
-        tail = [str(path), "--", *lang_flag, *flags]
+        tail = [str(path), "--", "-xc" if language == "c" else "-xc++", *flags]
         code, out = execute([tidy, "--quiet", "--warnings-as-errors=*", *own, *tail])
         if code != 0:
             failures.append(out)
@@ -798,13 +990,19 @@ def main() -> int:
         help="C and C++ include folder (repeatable)",
     )
     parser.add_argument("--classpath", help="Java classpath")
+    parser.add_argument(
+        "--max-lines",
+        type=int,
+        default=MAX_OUTPUT_LINES,
+        help=f"output lines per step (default: {MAX_OUTPUT_LINES}, 0 = all)",
+    )
     args = parser.parse_args()
 
     groups = collect(args.paths, args.lang)
     if not groups:
         print("No supported source files.")
         return 2
-    report = Report()
+    report = Report(max_lines=max(args.max_lines, 0))
     for language, files in sorted(groups.items()):
         print(f"\n== {language}: {len(files)} file(s)")
         CHECKERS[language](files, report, args)

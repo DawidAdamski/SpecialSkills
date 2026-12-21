@@ -7,6 +7,7 @@
 
 ## What check.py runs
 `tsc --noEmit` (with the project `tsconfig.json`, else `--strict`), ESLint and Prettier when the project configures them.
+Limits it checks: function length in lines, nesting, complexity (with an ESLint config); not locals.
 
 ## Rules that matter in review
 - `strict` on.

@@ -6,6 +6,7 @@
 
 ## Co uruchamia check.py
 `javac -Xlint:all`; `google-java-format` i `checkstyle`, jeśli są. Projekty z zależnościami potrzebują `--classpath` albo builda Maven/Gradle.
+Sprawdzane limity: tylko to, czego wymaga konfiguracja checkstyle; domyślna od Google nie ma limitu długości funkcji.
 
 ## Zasady ważne przy review
 - Klamry przy każdym `if`, `for` i `while`.

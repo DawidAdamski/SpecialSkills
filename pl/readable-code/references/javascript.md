@@ -6,6 +6,7 @@
 
 ## Co uruchamia check.py
 `node --check` (`.jsx` przez `tsc`), ESLint (konfiguracja projektu, inaczej mały wbudowany zestaw), Prettier, gdy projekt go konfiguruje.
+Sprawdzane limity: długość funkcji w liniach, zagnieżdżenie, złożoność; zmiennych lokalnych nie.
 
 ## Zasady ważne przy review
 - `const`, potem `let`; nigdy `var`.

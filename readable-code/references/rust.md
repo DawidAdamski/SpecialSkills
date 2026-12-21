@@ -7,6 +7,7 @@
 
 ## What check.py runs
 In a Cargo project: `cargo check`, `cargo fmt --check`, `cargo clippy -D warnings`. A single file: `rustc -D warnings`, `rustfmt --check`.
+Limits it checks: Clippy `too_many_lines` (default 100 lines, not 60) and `cognitive_complexity`; not nesting or locals.
 
 ## Rules that matter in review
 - Return `Result` and use `?`. No `unwrap()` in library code.

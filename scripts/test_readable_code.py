@@ -160,6 +160,64 @@ CASES = {
 }
 
 
+def run_tree(files: dict[str, str], *options: str) -> str:
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, code in files.items():
+            (Path(tmp) / name).write_text(code)
+        done = subprocess.run(
+            [sys.executable, str(CHECK), *options, "."],
+            cwd=tmp,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+    return done.stdout + done.stderr
+
+
+def regression_cases() -> list[tuple[str, str, str, str]]:
+    """Label, output, wanted text and unwanted text for each case."""
+    excluded = run_tree(
+        {
+            "pyproject.toml": '[tool.ruff]\nextend-exclude = ["_version.py"]\n',
+            "_version.py": "import os\n",
+            "app.py": "VERSION = 1\n",
+        }
+    )
+    strict = run_tree(
+        {
+            "mypy.ini": "[mypy]\nwarn_unused_ignores = True\n",
+            "app.py": "import missing_lib  # type: ignore[import-not-found]\n"
+            "\nprint(missing_lib)\n",
+        }
+    )
+    body = "".join(f"    v{number} = {number}\n" for number in range(11))
+    calls = "    print(\n" + "        v0,\n" * 60 + "    )\n"
+    size = run_tree({"big.py": f"def big() -> None:\n{body}{calls}"})
+    imports = "".join(f"import mod{number}\n" for number in range(40))
+    long_list = run_tree({"many.py": imports}, "--max-lines", "5")
+    return [
+        ("ruff exclusions are honoured", excluded, "lint (ruff)", "FAIL  python lint"),
+        ("mypy project config is used", strict, "mypy.ini", "FAIL  python types"),
+        ("length in lines and locals", size, "11 locals", "PASS  python size"),
+        ("truncated output has totals", long_list, "Found 40 errors", "import mod39"),
+    ]
+
+
+def python_regressions() -> int:
+    """Project configuration, size limits and truncation."""
+    failed = 0
+    for label, output, wanted, unwanted in regression_cases():
+        if "SKIP " in output and wanted not in output:
+            print(f"SKIPPED  python: {label}")
+            continue
+        passed = wanted in output and unwanted not in output
+        print(f"{'ok' if passed else 'NOT OK':<8} python: {label}")
+        if not passed:
+            failed += 1
+            print(output)
+    return failed
+
+
 def run_check(name: str, code: str) -> tuple[int, str]:
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / name
@@ -173,26 +231,33 @@ def run_check(name: str, code: str) -> tuple[int, str]:
     return done.returncode, done.stdout + done.stderr
 
 
-def main() -> int:
-    failed = 0
-    for language, (name, clean, broken, sloppy) in CASES.items():
-        code, output = run_check(name, clean)
-        if code == 2:
-            print(f"SKIPPED  {language}: compiler not installed")
-            continue
-        results = [("clean code passes", code == 0, output)]
-        code, output = run_check(name, broken)
-        results.append(("syntax error fails", code == 1, output))
-        code, output = run_check(name, sloppy)
+def check_language(language: str, case: tuple[str, str, str, str]) -> int:
+    """Run the three samples of one language. Return the number of failures."""
+    name, clean, broken, sloppy = case
+    code, output = run_check(name, clean)
+    if code == 2:
+        print(f"SKIPPED  {language}: compiler not installed")
+        return 0
+    results = [("clean code passes", code == 0, output)]
+    code, output = run_check(name, broken)
+    results.append(("syntax error fails", code == 1, output))
+    code, output = run_check(name, sloppy)
+    if code != 1 and "\nSKIP " in output:
+        print(f"SKIPPED  {language}: lint tool not installed")
+    else:
         results.append(("lint problem fails", code == 1, output))
-        if code != 1 and "\nSKIP " in output:
-            results.pop()
-            print(f"SKIPPED  {language}: lint tool not installed")
-        for label, passed, output in results:
-            print(f"{'ok' if passed else 'NOT OK':<8} {language}: {label}")
-            if not passed:
-                failed += 1
-                print(output)
+    failed = 0
+    for label, passed, output in results:
+        print(f"{'ok' if passed else 'NOT OK':<8} {language}: {label}")
+        if not passed:
+            failed += 1
+            print(output)
+    return failed
+
+
+def main() -> int:
+    failed = sum(check_language(language, case) for language, case in CASES.items())
+    failed += python_regressions()
     print(f"{failed} failure(s)")
     return 1 if failed else 0
 

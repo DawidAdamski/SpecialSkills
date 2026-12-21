@@ -6,6 +6,7 @@
 
 ## Co uruchamia check.py
 `dotnet build` z analizatorami stylu, potem `dotnet format --verify-no-changes`. Pojedynczy plik trafia do tymczasowego projektu.
+Sprawdzane limity: żadnych; długość, zagnieżdżenie i zmienne lokalne sprawdź wzrokiem.
 
 ## Zasady ważne przy review
 - `PascalCase` dla typów i składowych, `camelCase` dla zmiennych i parametrów.

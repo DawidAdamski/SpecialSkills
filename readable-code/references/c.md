@@ -7,6 +7,7 @@
 
 ## What check.py runs
 `gcc -std=c89 -Wall -Wextra -Wpedantic -fsyntax-only`, `clang-tidy`, `clang-format` when the project has `.clang-format`.
+Limits it checks: function length in lines, locals, nesting, cognitive complexity.
 
 ## Rules that matter in review
 - C89: declarations at the start of a block, `/* */` comments, no `snprintf`, no `stdint.h`.

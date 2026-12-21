@@ -29,13 +29,14 @@ Stosuj w tej kolejności. Wyższy punkt wygrywa.
    ```
    python scripts/check.py <pliki lub katalogi>
    ```
-   Opcje: `--strict`, `--c-std c11`, `--cpp-std c++23`, `-I <katalog>`, `--classpath <cp>`, `--lang <język>`.
+   Opcje: `--strict`, `--c-std c11`, `--cpp-std c++23`, `-I <katalog>`, `--classpath <cp>`, `--lang <język>`, `--max-lines 0` (wypisz wszystkie znaleziska, nie pierwsze 30 linii każdego kroku).
+   Uruchamiaj w środowisku projektu (aktywny virtualenv), żeby narzędzia widziały jego wersje i zależności. Sprawdzane limity różnią się między językami: zobacz plik referencyjny, a resztę sprawdź sam.
 4. Popraw każdy `FAIL`. Przy `WARN` skróć kod albo napisz jednym zdaniem, czemu zostaje.
 5. Zgłoś, co uruchomiono, a czego nie (szablon niżej). `SKIP` znaczy, że nic nie sprawdzono: napisz to.
 
 Nie przepychaj sprawdzenia przez jego wyłączenie (`noqa`, `nolint`, `#[allow]`, `@SuppressWarnings`, `eslint-disable`). Gdy reguła jest błędna dla danej linii, wycisz tę jedną regułę w tej linii i podaj powód.
 
-Skrypt uruchamia narzędzia, które wykonują kod projektu (build skrypty cargo i dotnet, pliki konfiguracyjne ESLint i Prettier). Uruchamiaj go tylko na kodzie, któremu ufasz. Kod wyjścia: 0 brak błędów, 1 błędy, 2 brak wyniku (brakuje kompilatora albo `--strict` z pominiętym krokiem).
+Skrypt uruchamia narzędzia, które wykonują kod projektu (build skrypty cargo i dotnet, pliki konfiguracyjne ESLint i Prettier, wtyczki mypy). Uruchamiaj go tylko na kodzie, któremu ufasz. Kod wyjścia: 0 brak błędów, 1 błędy, 2 brak wyniku (brakuje kompilatora albo `--strict` z pominiętym krokiem).
 
 ## Szablon raportu
 ```

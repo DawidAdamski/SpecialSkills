@@ -29,13 +29,14 @@ Apply them in this order. A rule higher in the list wins.
    ```
    python scripts/check.py <files or folders>
    ```
-   Options: `--strict`, `--c-std c11`, `--cpp-std c++23`, `-I <dir>`, `--classpath <cp>`, `--lang <language>`.
+   Options: `--strict`, `--c-std c11`, `--cpp-std c++23`, `-I <dir>`, `--classpath <cp>`, `--lang <language>`, `--max-lines 0` (print every finding, not the first 30 lines of each step).
+   Run it inside the project's environment (virtualenv active), so that the tools see its versions and dependencies. Which limits are checked differs by language: see the reference file, and check the rest yourself.
 4. Fix every `FAIL`. For a `WARN`, shorten the code or say in one sentence why it stays.
 5. Report what ran and what did not (template below). `SKIP` means that nothing was checked: say so.
 
 Do not make a check pass by switching it off (`noqa`, `nolint`, `#[allow]`, `@SuppressWarnings`, `eslint-disable`). If a rule is wrong for this line, suppress that one rule on that line and give the reason.
 
-The script runs tools that execute project code (cargo and dotnet build scripts, ESLint and Prettier config files). Run it only on code that you trust. Exit code: 0 no failures, 1 failures, 2 no result (a compiler is missing, or `--strict` with a skipped step).
+The script runs tools that execute project code (cargo and dotnet build scripts, ESLint and Prettier config files, mypy plugins). Run it only on code that you trust. Exit code: 0 no failures, 1 failures, 2 no result (a compiler is missing, or `--strict` with a skipped step).
 
 ## Report template
 ```
