@@ -2,7 +2,7 @@
 marp: true
 lang: en
 title: SpecialSkills — battle-tested standards as Agent Skills
-description: 23 skills and 3 chains that turn standards from aviation, intelligence, the military, healthcare and requirements engineering into Agent Skills.
+description: 23 skills and 3 chains that turn standards from aviation, intelligence, the military, healthcare, requirements engineering and software engineering into Agent Skills.
 author: Dawid Adamski
 paginate: true
 size: 16:9
@@ -69,7 +69,7 @@ style: |
 
 # Battle-tested standards<br>as Agent Skills
 
-23 skills and 3 chains for AI agents, built from aviation, intelligence analysis, the military, healthcare, requirements engineering and technical writing.
+23 skills and 3 chains for AI agents, built from aviation, intelligence analysis, the military, healthcare, requirements engineering, software engineering and technical writing.
 
 **Dawid Adamski** · github.com/DawidAdamski/SpecialSkills · MIT
 
@@ -113,7 +113,7 @@ A protocol like that fits in a `SKILL.md`.
 
 Every skill slide shows which signals the standard hits.
 
-<div class="note">The signals are a selection heuristic, not evidence that a skill works. Nothing in this deck has been evaluated on a model yet.</div>
+<div class="note">The signals are a selection heuristic, not evidence that a skill works. Skill selection has been tested on models; what the skills make agents do has not.</div>
 
 ---
 
@@ -125,7 +125,7 @@ Every skill slide shows which signals the standard hits.
 | Specs and evals | `ears-requirements` · `gherkin-evals` · `rfc2119-keywords` |
 | Delegation and reporting | `subagent-brief` · `bluf-report` · `context-handoff` · `sbar-escalation` · `minto-report` |
 | Uncertainty and sources | `icd203-uncertainty` · `admiralty-source-grading` |
-| Knowledge and artifacts | `rag-ready-notes` · `decision-record` · `skill-authoring` · `agents-md` · `agent-commits` · `ste-writing-style` |
+| Knowledge and artifacts | `rag-ready-notes` · `decision-record` · `skill-authoring` · `agents-md` · `agent-commits` · `readable-code` · `ste-writing-style` |
 | Chains | `chain-spec-with-tests` · `chain-delegation` · `chain-research` |
 
 Behavioural skills have two modes: **execution** (the agent applies the protocol now) and **design** (a snippet for the system prompt of the agent you are building).
@@ -1392,6 +1392,6 @@ Raise    the final text of the implementing regulations
 
 # Use it, share it,<br>test it on your agents.
 
-MIT License, without warranty of any kind. Not professional or safety advice, not certified implementations of any standard, not yet evaluated on models. Trademarks belong to their owners (see NOTICE).
+MIT License, without warranty of any kind. Not professional or safety advice, not certified implementations of any standard, behaviour not yet evaluated on models. Trademarks belong to their owners (see NOTICE).
 
 **github.com/DawidAdamski/SpecialSkills**

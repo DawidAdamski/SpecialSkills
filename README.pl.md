@@ -1,6 +1,6 @@
 # SpecialSkills
 
-**Standardy z lotnictwa, wywiadu, wojska, medycyny, inżynierii wymagań i dokumentacji technicznej przeniesione na Agent Skills.** 23 skille i 3 łańcuchy, po angielsku i po polsku.
+**Standardy z lotnictwa, wywiadu, wojska, medycyny, inżynierii wymagań, inżynierii oprogramowania i dokumentacji technicznej przeniesione na Agent Skills.** 23 skille i 3 łańcuchy, po angielsku i po polsku.
 
 [![Release](https://img.shields.io/github/v/release/DawidAdamski/SpecialSkills)](https://github.com/DawidAdamski/SpecialSkills/releases/latest) [![Validate skills](https://github.com/DawidAdamski/SpecialSkills/actions/workflows/validate.yml/badge.svg)](https://github.com/DawidAdamski/SpecialSkills/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -515,7 +515,7 @@ AKCJA       irreversible-action (checklista ► read-back ► wykonanie ► wery
                 └── prompt-injection-guard (zawsze przy niezaufanej treści)
 PRZED PRACĄ clarify-or-proceed
 STYL        ste-writing-style
-WIEDZA      rag-ready-notes · context-handoff · decision-record · agents-md · skill-authoring · agent-commits
+WIEDZA      rag-ready-notes · context-handoff · decision-record · agents-md · skill-authoring · agent-commits · readable-code
 PROJEKT     aviation-checklists
 ```
 
