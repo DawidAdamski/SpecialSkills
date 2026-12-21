@@ -1,6 +1,6 @@
 # SpecialSkills
 
-**Standardy z lotnictwa, wywiadu, wojska, medycyny, inżynierii wymagań i dokumentacji technicznej przeniesione na Agent Skills.** 22 skille i 3 łańcuchy, po angielsku i po polsku.
+**Standardy z lotnictwa, wywiadu, wojska, medycyny, inżynierii wymagań i dokumentacji technicznej przeniesione na Agent Skills.** 23 skille i 3 łańcuchy, po angielsku i po polsku.
 
 [![Release](https://img.shields.io/github/v/release/DawidAdamski/SpecialSkills)](https://github.com/DawidAdamski/SpecialSkills/releases/latest) [![Validate skills](https://github.com/DawidAdamski/SpecialSkills/actions/workflows/validate.yml/badge.svg)](https://github.com/DawidAdamski/SpecialSkills/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -64,6 +64,7 @@
 | [`agents-md`](#agents-md) | Odchudzony AGENTS.md / CLAUDE.md | 3/5 |
 | [`agent-commits`](#agent-commits) | Commity i changelog z zapisanym „dlaczego” | 3/5 |
 | [`decision-record`](#decision-record) | ADR-y, żeby rozstrzygnięte sprawy zostały rozstrzygnięte | nowy |
+| [`readable-code`](#readable-code) | Kod do przejrzenia przez człowieka, ze sprawdzeniami dla 10 języków | nowy |
 | [`ste-writing-style`](#ste-writing-style) | Krótkie, proste zdania techniczne | 3/5 |
 
 **Łańcuchy**
@@ -441,6 +442,28 @@ Agent pokazuje wiadomość. Nie commituje, dopóki nikt o to nie poprosi.
 
 </details>
 
+#### `readable-code`
+
+**Na czym oparty:** styl kodu i zasady patchy kernela Linuksa, style guide'y języków (PEP 8, C++ Core Guidelines, przewodniki Google i Microsoftu) · **Ocena:** nowy
+
+Kod pisany dla tego, kto go przegląda: krótkie funkcje, płytkie zagnieżdżenia, jedna zmiana logiczna i zapisane „dlaczego”. Osobny plik referencyjny dla każdego języka (Python, Go, Rust, C++, ANSI C, Java, C#, Lua, TypeScript, JavaScript) i `scripts/check.py`, który sprawdza składnię, format i lint standardowymi narzędziami. Brakujące narzędzie to `SKIP`, nigdy zaliczenie.
+
+<details>
+<summary><b>Przykład</b></summary>
+
+> „Posprzątaj ten parser od AI przed review.”
+
+Agent czyta `references/python.md`, dzieli funkcję, uruchamia `python scripts/check.py parser.py` i raportuje:
+```
+PASS  python syntax
+PASS  python lint (ruff)
+WARN  python readability
+SKIP  python types (mypy not installed)
+```
+Wyjaśnia ostrzeżenie i pisze, że typów nie sprawdzono.
+
+</details>
+
 #### `decision-record`
 
 **Na bazie:** Architecture Decision Records (Michael Nygard 2011), MADR · **Ocena:** nowy w 0.2.0
@@ -556,7 +579,7 @@ SpecialSkills/
   pl/<skill>/SKILL.md                      # wersja polska, te same nazwy
   */irreversible-action/references/        # stałe checklisty dla 5 typów akcji
 ```
-22 skille pojedyncze i 3 łańcuchy (`chain-*`) w każdej wersji.
+23 skille pojedyncze i 3 łańcuchy (`chain-*`) w każdej wersji.
 
 Każdy `SKILL.md` ma frontmatter (`name` równy nazwie katalogu, `description` z frazami „Użyj przy” i „Nie używaj do”, `license`). Każdy pojedynczy skill zaczyna się od standardu, z którego pochodzi, i kończy ograniczeniami (albo notą o dowodach) i źródłami; sekcje pomiędzy zależą od skilla. Łańcuchy zamiast źródeł wymieniają wymagane skille. Skille behawioralne mają dwa tryby: **wykonawczy** (agent stosuje protokół teraz) i **projektowy** (snippet do wklejenia w system prompt budowanego agenta). Snippety są po angielsku, bo w tej formie trafiają do promptów.
 
@@ -567,14 +590,14 @@ Każdy `SKILL.md` ma frontmatter (`name` równy nazwie katalogu, `description` z
 ## Kontrola jakości
 
 - **Walidacja przy każdym pushu i pull requeście** (`.github/workflows/validate.yml`): oficjalny walidator Agent Skills (`agentskills validate` z pakietu `skills-ref`) dla każdego skilla, potem `scripts/check_skills.py`. Sprawdza, czy obie wersje mają te same skille, czy odwołania wskazują istniejące skille, czy żadna fraza wyzwalająca nie powtarza się w dwóch skillach i czy każdy opis ma „Użyj przy” i „Nie używaj do”. Release powstaje tylko wtedy, gdy te sprawdzenia przejdą.
-- **Evale wyzwalania** (`evals/`): po 85 próśb na wersję, które powinny albo nie powinny odpalić danego skilla, i skrypt, który pyta model, który skill by wczytał. Uruchamiasz lokalnie z kluczem API albo w **Actions → Trigger evals**.
+- **Evale wyzwalania** (`evals/`): po 88 próśb na wersję, które powinny albo nie powinny odpalić danego skilla, i skrypt, który pyta model, który skill by wczytał. Uruchamiasz lokalnie z kluczem API albo w **Actions → Trigger evals**.
 
 | Router | Angielski | Polski |
 |---|---|---|
 | Claude Sonnet | 85/85 | 85/85 |
 | Qwen4-35B-A3B, 4-bit, lokalnie | 84/85, po poprawce opisu 85/85 | 85/85 |
 
-Każdy przebieg wysłał wszystkie 85 próśb w jednym zapytaniu, jeden raz, a prośby napisał autor opisów. Wyniki pokazują, że opisy da się od siebie odróżnić; nie dowodzą, że skille odpalają się niezawodnie w prawdziwym użyciu. Szczegóły i ograniczenia: [`evals/README.md`](evals/README.md).
+Te przebiegi są sprzed `readable-code`, stąd 85 próśb. Każdy przebieg wysłał wszystkie 85 próśb w jednym zapytaniu, jeden raz, a prośby napisał autor opisów. Wyniki pokazują, że opisy da się od siebie odróżnić; nie dowodzą, że skille odpalają się niezawodnie w prawdziwym użyciu. Szczegóły i ograniczenia: [`evals/README.md`](evals/README.md).
 
 ## Więcej
 

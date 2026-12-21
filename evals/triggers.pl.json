@@ -83,6 +83,10 @@
   {"expected": "agent-commits", "prompt": "Przygotuj notatki do wydania 2.4 na podstawie tych zmian."},
   {"expected": "agent-commits", "prompt": "Ta zmiana to wydanie minor czy patch?"},
 
+  {"expected": "readable-code", "prompt": "Ten moduł napisało AI, a ja mam go zrecenzować. Doprowadź go do stanu, w którym człowiek się w nim połapie."},
+  {"expected": "readable-code", "prompt": "Sprawdź składnię i lint w plikach Go, które zmieniłem, i popraw to, co nie przechodzi."},
+  {"expected": "readable-code", "prompt": "Nasze funkcje w Ruście mają po 300 linii i sześć poziomów zagnieżdżeń. Dociągnij je do konwencji języka."},
+
   {"expected": "ste-writing-style", "prompt": "Przepisz tę procedurę serwisową tak, żeby zrozumieli ją ludzie słabo znający angielski."},
   {"expected": "ste-writing-style", "prompt": "Skróć i uprość te kroki instalacji, jedna czynność na linię."},
   {"expected": "ste-writing-style", "prompt": "Zdania w runbooku mają po 50 słów i stronę bierną. Uprość to."},

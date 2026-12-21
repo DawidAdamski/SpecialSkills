@@ -27,6 +27,10 @@ The skills cite their sources by URL. Only short paraphrases and section structu
 | Conventional Commits 1.0.0 | CC BY 3.0 | `agent-commits` |
 | Keep a Changelog 1.1.0 | MIT | `agent-commits` |
 | Diátaxis | CC BY-SA 4.0 | `rag-ready-notes` |
+| Linux kernel process documentation | GPL-2.0 | rules in `readable-code`, paraphrased |
+| PEP 8, PEP 257, PEP 484 | public domain or CC0 | `readable-code` |
+| Google style guides | CC BY 3.0 | `readable-code`, paraphrased |
+| Language and tool documentation linked in `readable-code/references/` | licences of their owners | short paraphrases and links |
 | RFC 2119, RFC 8174 | IETF Trust | `rfc2119-keywords` |
 
 ## Status

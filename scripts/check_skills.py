@@ -93,6 +93,11 @@ def main() -> int:
     if only_pl:
         all_errors.append(f"skills missing in English edition: {', '.join(sorted(only_pl))}")
 
+    for script in ROOT.glob("*/scripts/*.py"):
+        twin = ROOT / "pl" / script.relative_to(ROOT)
+        if not twin.is_file() or twin.read_bytes() != script.read_bytes():
+            all_errors.append(f"script differs between editions: {script.relative_to(ROOT)}")
+
     for e in all_errors:
         print(f"ERROR {e}")
     print(f"Checked {len(sets['en'])} English and {len(sets['pl'])} Polish skills: "

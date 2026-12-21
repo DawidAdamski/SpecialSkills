@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- `readable-code` in both editions: rules for code that a person can review (from the Linux kernel process), reference files for Python, Go, Rust, C++, ANSI C, Java, C#, Lua, TypeScript and JavaScript, and `scripts/check.py` for syntax, format, lint and readability checks.
+- `scripts/test_readable_code.py`: a smoke test of the checker (clean code, syntax error, lint problem for each language).
+- Three trigger-eval cases for `readable-code` per edition (not yet run against a model).
+
 ## [0.2.1] - 2026-12-16
 
 ### Added

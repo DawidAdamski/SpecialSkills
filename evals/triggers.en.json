@@ -83,6 +83,10 @@
   {"expected": "agent-commits", "prompt": "Prepare release notes for version 2.4 from these changes."},
   {"expected": "agent-commits", "prompt": "Is this change a minor or a patch release?"},
 
+  {"expected": "readable-code", "prompt": "This module was written by an AI and I have to review it. Get it into a shape a human can follow."},
+  {"expected": "readable-code", "prompt": "Run syntax and lint checks on the Go files I changed and tidy what fails."},
+  {"expected": "readable-code", "prompt": "Our Rust functions are 300 lines with six levels of nesting. Bring them up to the usual language conventions."},
+
   {"expected": "ste-writing-style", "prompt": "Rewrite this maintenance procedure so non-native English speakers can follow it."},
   {"expected": "ste-writing-style", "prompt": "Make these installation steps shorter and clearer, one action per line."},
   {"expected": "ste-writing-style", "prompt": "Our runbook sentences are 50 words long and full of passive voice. Simplify it."},

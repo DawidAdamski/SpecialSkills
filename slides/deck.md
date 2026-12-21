@@ -2,7 +2,7 @@
 marp: true
 lang: en
 title: SpecialSkills — battle-tested standards as Agent Skills
-description: 22 skills and 3 chains that turn standards from aviation, intelligence, the military, healthcare and requirements engineering into Agent Skills.
+description: 23 skills and 3 chains that turn standards from aviation, intelligence, the military, healthcare and requirements engineering into Agent Skills.
 author: Dawid Adamski
 paginate: true
 size: 16:9
@@ -69,7 +69,7 @@ style: |
 
 # Battle-tested standards<br>as Agent Skills
 
-22 skills and 3 chains for AI agents, built from aviation, intelligence analysis, the military, healthcare, requirements engineering and technical writing.
+23 skills and 3 chains for AI agents, built from aviation, intelligence analysis, the military, healthcare, requirements engineering and technical writing.
 
 **Dawid Adamski** · github.com/DawidAdamski/SpecialSkills · MIT
 
@@ -1158,6 +1158,51 @@ Not-tested: shared calendars
 ```
 
 **Result:** the message is shown, not committed — until someone asks.
+
+---
+
+## `readable-code`
+<p class="kicker">Artifacts · Linux kernel process, language style guides</p>
+
+<div class="cols">
+<div>
+
+### Based on
+
+- **Linux kernel** coding style, patch rules and guidance on tool-generated content.
+- The style guide of each of **10 languages**.
+
+</div>
+<div>
+
+### Why it's a good skill
+
+- Models write faster than people review. The rules target the reviewer's time.
+- `check.py` runs real compilers and linters instead of trusting the model.
+- A missing tool is `SKIP`, never a pass.
+
+<div class="tags"><span class="tag">Proven</span><span class="tag">Agent failure</span><span class="tag">Codifiable</span><span class="tag">Checkable</span></div>
+
+</div>
+</div>
+
+---
+
+## `readable-code` — example
+
+<p class="ask"><b>Request:</b> "Check the C file the agent wrote."</p>
+
+```text
+PASS  c syntax (c89)
+PASS  c warnings
+N/A   c format (no .clang-format in the project)
+PASS  c lint (clang-tidy)
+WARN  c readability (clang-tidy)
+      function 'f' exceeds recommended size/complexity thresholds
+      nesting level 4 starts here (threshold 3)
+```
+
+**Result:** the code compiles, and the reviewer is told where it is hard to read.
 
 ---
 

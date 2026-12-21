@@ -6,8 +6,8 @@ A skill only helps if it is loaded for the right request and stays out of the wr
 
 | File | Content |
 |---|---|
-| `triggers.en.json` | 85 cases for the English edition: 3 realistic requests per skill, worded differently from the trigger phrases, plus 10 requests that should load no skill |
-| `triggers.pl.json` | The same 85 cases in Polish, for the `pl/` edition |
+| `triggers.en.json` | 88 cases for the English edition: 3 realistic requests per skill, worded differently from the trigger phrases, plus 10 requests that should load no skill |
+| `triggers.pl.json` | The same 88 cases in Polish, for the `pl/` edition |
 | `run_triggers.py` | Runner (Python standard library only): API mode, `--answers` for answers produced elsewhere, `--export-input`, `--dry-run` |
 | `results/` | Published runs with their method and limitations |
 
