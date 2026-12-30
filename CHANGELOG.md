@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
 ### Added
 - `readable-code` in both editions: rules for code that a person can review (from the Linux kernel process), reference files for Python, Go, Rust, C++, ANSI C, Java, C#, Lua, TypeScript and JavaScript, and `scripts/check.py` for syntax, format, lint and readability checks. It follows the project's ruff and mypy configuration and exclusions, checks Python function length in lines and the number of locals, and prints totals when it shortens output.
 - `scripts/test_readable_code.py`: a smoke test of the checker (clean code, syntax error, lint problem for each language).
@@ -58,7 +60,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Known limitations
 - Prompt snippets, templates and trigger descriptions have not been evaluated on any model.
 
-[Unreleased]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/DawidAdamski/SpecialSkills/compare/v0.1.0...v0.1.1
