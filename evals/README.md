@@ -6,8 +6,8 @@ A skill only helps if it is loaded for the right request and stays out of the wr
 
 | File | Content |
 |---|---|
-| `triggers.en.json` | 88 cases for the English edition: 3 realistic requests per skill, worded differently from the trigger phrases, plus 10 requests that should load no skill |
-| `triggers.pl.json` | The same 88 cases in Polish, for the `pl/` edition |
+| `triggers.en.json` | 91 cases for the English edition: 3 realistic requests per skill, worded differently from the trigger phrases, plus 10 requests that should load no skill |
+| `triggers.pl.json` | The same 91 cases in Polish, for the `pl/` edition |
 | `run_triggers.py` | Runner (Python standard library only): API mode, `--answers` for answers produced elsewhere, `--export-input`, `--dry-run` |
 | `results/` | Published runs with their method and limitations |
 
@@ -46,11 +46,12 @@ On GitHub: **Actions → Trigger evals → Run workflow**, after adding the `ANT
 | 2026-12-16 | pl | Claude Sonnet (separate agent, one batch) | 85/85 (100%) | [results/2026-12-16-pl.md](results/2026-12-16-pl.md) |
 | 2026-12-16 | en | Qwen4-35B-A3B, 4-bit, local (one batch) | 84/85 (99%); 85/85 after a fix | [results/2026-12-16-qwen4-en.md](results/2026-12-16-qwen4-en.md) |
 | 2026-12-16 | pl | Qwen4-35B-A3B, 4-bit, local (one batch) | 85/85 (100%) | [results/2026-12-16-qwen4-pl.md](results/2026-12-16-qwen4-pl.md) |
+| 2026-12-30 | en | Qwen4-35B-A3B GGUF, local (one batch, numbered answers) | 91/91 (100%) | [results/2026-12-30-qwen4-en.md](results/2026-12-30-qwen4-en.md) |
 
 **How to read this.** A perfect score shows that, for these cases, the descriptions are clearly separable for one model. It does not show that the skills trigger reliably in real use:
 - the requests were written by the same author as the descriptions, so they may share vocabulary;
 - each case has one clear expected answer; real requests are often ambiguous or match two skills;
-- the router saw all 85 requests in one batch and could compare them; the API mode asks one request at a time;
+- the router saw all requests in one batch, grouped by skill, and could compare them; the API mode asks one request at a time;
 - two models (Sonnet, and a local Qwen4 35B-A3B), one run each, no variance measured.
 
 The one miss so far (Qwen4, en) pointed at a real overlap: `chain-delegation` mentioned "one return format" without excluding the report format itself, which belongs to `bluf-report`. Its description now excludes it.
@@ -63,6 +64,6 @@ If you have no API key in the environment, you can still use any model:
 
 ```bash
 python evals/run_triggers.py --edition en --export-input run/en_input.md   # catalog + unlabelled requests
-# give run/en_input.md to the model, ask for a JSON array of 85 skill names (or "none") in order
+# give run/en_input.md to the model, ask for a JSON array of 91 skill names (or "none") in order
 python evals/run_triggers.py --edition en --answers run/en_answers.json --label "my model"
 ```

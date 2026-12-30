@@ -103,6 +103,9 @@
   {"expected": "chain-research", "prompt": "Zrób due diligence tego startupu przed spotkaniem o partnerstwie."},
   {"expected": "chain-research", "prompt": "Ustal, co publicznie wiadomo o wycieku w firmie Y i na ile możemy być pewni."},
 
+  {"expected": "bug-history-guardrails", "prompt": "Ciągle naprawiamy te same rodzaje usterek. Przejdź po zamkniętych zgłoszeniach i dodaj automat, który je następnym razem zablokuje."},
+  {"expected": "bug-history-guardrails", "prompt": "Weź 200 ostatnich commitów z poprawkami i powiedz, jaką część wyłapałby type checker albo własna reguła ESLint."},
+  {"expected": "bug-history-guardrails", "prompt": "Większość kodu piszą u nas agenci i regresje przechodzą. Wyciągnij z git loga dawne pomyłki i pilnuj ich w pipeline."},
   {"expected": "none", "prompt": "Jaka jest stolica Australii?"},
   {"expected": "none", "prompt": "Przetłumacz 'dzień dobry' na japoński."},
   {"expected": "none", "prompt": "Napisz funkcję w Pythonie, która odwraca listę jednokierunkową."},

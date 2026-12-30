@@ -1,6 +1,6 @@
 # SpecialSkills
 
-**Standards from aviation, intelligence analysis, the military, healthcare, requirements engineering, software engineering and technical documentation, turned into Agent Skills.** 23 skills and 3 chains, in English and Polish.
+**Standards from aviation, intelligence analysis, the military, healthcare, requirements engineering, software engineering and technical documentation, turned into Agent Skills.** 24 skills and 3 chains, in English and Polish.
 
 [![Release](https://img.shields.io/github/v/release/DawidAdamski/SpecialSkills)](https://github.com/DawidAdamski/SpecialSkills/releases/latest) [![Validate skills](https://github.com/DawidAdamski/SpecialSkills/actions/workflows/validate.yml/badge.svg)](https://github.com/DawidAdamski/SpecialSkills/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -62,6 +62,7 @@
 | [`agent-commits`](#agent-commits) | Commits and changelogs that keep the "why" | 3/5 |
 | [`decision-record`](#decision-record) | ADRs, so settled decisions stay settled | new |
 | [`readable-code`](#readable-code) | Code a person can review, with checks for 10 languages | new |
+| [`bug-history-guardrails`](#bug-history-guardrails) | CI checks from past bugs, measured on old commits | new |
 | [`ste-writing-style`](#ste-writing-style) | Short, plain technical sentences | 3/5 |
 
 **Chains**
@@ -462,6 +463,39 @@ It explains the warning and says that the types were not checked.
 
 </details>
 
+#### `bug-history-guardrails`
+
+**Based on:** Boris Cherny's "past bugs → CI checks" prompt (Claude Code), static-analysis practice at Google, Gao, Bird and Barr (ICSE 2017) · **Rating:** new
+
+Reads the bug history, groups it by class and adds the simplest check for each class: a type, a lint rule, a CI script, then a small test. `scripts/backtest.py` runs each check on the commit before the fix and on the fix. Only "fails before, passes after" counts as caught, and bugs without a check stay in the denominator. The skill then searches today's code for every known class of bug.
+
+**Tried on three real projects** (first run, before the checks were adjusted):
+
+| Project | Known bugs caught | Holdout: newer bugs, not read before |
+|---|---|---|
+| Small Python project | 8 of 19 fix commits | 0 of 4 |
+| TypeScript and Swift project | 10 of 88 fix commits | 0 of 29 |
+| TypeScript web application | 9 of 52 single bugs | 0 of 7 |
+
+The checks stop known classes of bugs from coming back. They did not catch new bugs, so do not expect that from them.
+
+<details>
+<summary><b>Example</b></summary>
+
+> "Go through our closed bugs and add checks so that they don't come back."
+```
+CAUGHT  #212  [no-float-money]  billing/total.py:41: use Decimal for money (#212)
+MISSED  #231  [strict-null]  passes on the buggy commit
+NONE    #240  [-]  depends on timing
+CAUGHT  #305 (holdout)  [no-float-money]  refunds/api.py:18: use Decimal for money (#212)
+
+Caught, bugs the checks were written from: 1 of 3 (33%)
+Caught, holdout bugs:                      1 of 1 (100%)
+```
+The agent changes the check for #231, reports the numbers and leaves the merge to a person.
+
+</details>
+
 #### `decision-record`
 
 **Based on:** Architecture Decision Records (Michael Nygard 2011), MADR · **Rating:** new in 0.2.0
@@ -513,7 +547,7 @@ ACTION      irreversible-action (checklist ► read-back ► execute ► verify)
                 └── prompt-injection-guard (whenever content is untrusted)
 BEFORE WORK clarify-or-proceed
 STYLE       ste-writing-style
-KNOWLEDGE   rag-ready-notes · context-handoff · decision-record · agents-md · skill-authoring · agent-commits · readable-code
+KNOWLEDGE   rag-ready-notes · context-handoff · decision-record · agents-md · skill-authoring · agent-commits · readable-code · bug-history-guardrails
 DESIGN      aviation-checklists
 ```
 
@@ -571,7 +605,7 @@ SpecialSkills/
   pl/<skill>/SKILL.md                      # Polish edition, same names
   */irreversible-action/references/        # fixed checklists for 5 action types
 ```
-Each edition has 23 single skills and 3 chains (`chain-*`).
+Each edition has 24 single skills and 3 chains (`chain-*`).
 
 Every `SKILL.md` has frontmatter (`name` equal to the folder name, `description` with "use when" and "do not use for" phrases, `license`). Every single skill opens with the standard it comes from and ends with its limitations (or an evidence note) and sources; the sections in between depend on the skill. Chains list the skills they require instead of sources. Behavioural skills have two modes. In **execution** mode the agent applies the protocol now. In **design** mode you get a snippet to paste into the system prompt of the agent you are building.
 
@@ -582,14 +616,15 @@ Every `SKILL.md` has frontmatter (`name` equal to the folder name, `description`
 ## Quality checks
 
 - **Validation on every push and pull request** (`.github/workflows/validate.yml`): the official Agent Skills validator (`agentskills validate` from `skills-ref`) on every skill folder, then `scripts/check_skills.py`. It checks that both editions have the same skills, references point to existing skills, no trigger phrase is shared between skills, and every description has "use when" and "do not use for". A release is published only if the same checks pass.
-- **Trigger evals** (`evals/`): 88 requests per edition that should, or should not, load each skill, and a runner that asks a model which skill it would load. Run it locally with an API key or from **Actions → Trigger evals**.
+- **Trigger evals** (`evals/`): 91 requests per edition that should, or should not, load each skill, and a runner that asks a model which skill it would load. Run it locally with an API key or from **Actions → Trigger evals**.
 
 | Router | English | Polish |
 |---|---|---|
 | Claude Sonnet | 85/85 | 85/85 |
 | Qwen4-35B-A3B, 4-bit, local | 84/85, then 85/85 after a description fix | 85/85 |
+| Qwen4-35B-A3B GGUF, local, 30 December | 91/91 | not run |
 
-These runs predate `readable-code`, so they used 85 requests. Each run sent all 85 requests in one batch, once, and the requests were written by the author of the descriptions. The scores show that the descriptions are separable; they do not prove reliable triggering in real use. Details and limits: [`evals/README.md`](evals/README.md).
+The runs with 85 requests predate `readable-code` and `bug-history-guardrails`. Each run sent all requests in one batch, once, and the requests were written by the author of the descriptions. The scores show that the descriptions are separable; they do not prove reliable triggering in real use. Details and limits: [`evals/README.md`](evals/README.md).
 
 ## More
 

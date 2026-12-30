@@ -103,6 +103,9 @@
   {"expected": "chain-research", "prompt": "Do due diligence on this startup before our partnership meeting."},
   {"expected": "chain-research", "prompt": "Research what is publicly known about the breach at company Y and how sure we can be."},
 
+  {"expected": "bug-history-guardrails", "prompt": "We keep fixing the same kinds of defects. Go through the closed issues and add automation that blocks them next time."},
+  {"expected": "bug-history-guardrails", "prompt": "Look at the last 200 fix commits and tell me what share a type checker or a custom ESLint rule could have prevented."},
+  {"expected": "bug-history-guardrails", "prompt": "Agents write most of our code now and regressions slip through. Mine the git log for old mistakes and enforce them in the pipeline."},
   {"expected": "none", "prompt": "What's the capital of Australia?"},
   {"expected": "none", "prompt": "Translate 'good morning' into Japanese."},
   {"expected": "none", "prompt": "Write a Python function that reverses a linked list."},

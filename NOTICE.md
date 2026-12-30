@@ -31,6 +31,7 @@ The skills cite their sources by URL. Only short paraphrases and section structu
 | PEP 8, PEP 257, PEP 484 | public domain or CC0 | `readable-code` |
 | Google style guides | CC BY 3.0 | `readable-code`, paraphrased |
 | Language and tool documentation linked in `readable-code/references/` | licences of their owners | short paraphrases and links |
+| The New Stack article on Claude-generated CI checks; CACM article on static analysis at Google; Gao, Bird and Barr, "To Type or Not to Type" | copyright of their owners | short paraphrases and links in `bug-history-guardrails` |
 | RFC 2119, RFC 8174 | IETF Trust | `rfc2119-keywords` |
 
 ## Status

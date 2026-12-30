@@ -8,7 +8,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 - `readable-code` in both editions: rules for code that a person can review (from the Linux kernel process), reference files for Python, Go, Rust, C++, ANSI C, Java, C#, Lua, TypeScript and JavaScript, and `scripts/check.py` for syntax, format, lint and readability checks. It follows the project's ruff and mypy configuration and exclusions, checks Python function length in lines and the number of locals, and prints totals when it shortens output.
 - `scripts/test_readable_code.py`: a smoke test of the checker (clean code, syntax error, lint problem for each language).
-- Three trigger-eval cases for `readable-code` per edition (not yet run against a model).
+- Three trigger-eval cases for `readable-code` per edition.
+- `bug-history-guardrails` in both editions: turns past bugs into CI checks (types, lint rules, CI scripts, small tests), with `scripts/backtest.py`, which runs each check before and after the real fix, on holdout bugs and on recent commits. Tried on three projects; the results are in the README.
+- `scripts/test_backtest.py`: a smoke test of the backtest on a generated repository.
+- Three trigger-eval cases for `bug-history-guardrails` per edition.
+- Trigger-eval run with 91 English requests (Qwen4-35B-A3B GGUF, local): 91/91. The Polish edition was not run.
+
+### Fixed
+- The Slides workflow pins Marpit 3.2.3, because 3.2.4 breaks the build.
 
 ## [0.2.1] - 2026-12-16
 

@@ -1,6 +1,6 @@
 # SpecialSkills
 
-**Standardy z lotnictwa, wywiadu, wojska, medycyny, inżynierii wymagań, inżynierii oprogramowania i dokumentacji technicznej przeniesione na Agent Skills.** 23 skille i 3 łańcuchy, po angielsku i po polsku.
+**Standardy z lotnictwa, wywiadu, wojska, medycyny, inżynierii wymagań, inżynierii oprogramowania i dokumentacji technicznej przeniesione na Agent Skills.** 24 skille i 3 łańcuchy, po angielsku i po polsku.
 
 [![Release](https://img.shields.io/github/v/release/DawidAdamski/SpecialSkills)](https://github.com/DawidAdamski/SpecialSkills/releases/latest) [![Validate skills](https://github.com/DawidAdamski/SpecialSkills/actions/workflows/validate.yml/badge.svg)](https://github.com/DawidAdamski/SpecialSkills/actions/workflows/validate.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -65,6 +65,7 @@
 | [`agent-commits`](#agent-commits) | Commity i changelog z zapisanym „dlaczego” | 3/5 |
 | [`decision-record`](#decision-record) | ADR-y, żeby rozstrzygnięte sprawy zostały rozstrzygnięte | nowy |
 | [`readable-code`](#readable-code) | Kod do przejrzenia przez człowieka, ze sprawdzeniami dla 10 języków | nowy |
+| [`bug-history-guardrails`](#bug-history-guardrails) | Sprawdzenia CI z dawnych błędów, zmierzone na starych commitach | nowy |
 | [`ste-writing-style`](#ste-writing-style) | Krótkie, proste zdania techniczne | 3/5 |
 
 **Łańcuchy**
@@ -464,6 +465,39 @@ Wyjaśnia ostrzeżenie i pisze, że typów nie sprawdzono.
 
 </details>
 
+#### `bug-history-guardrails`
+
+**Na bazie:** prompt Borisa Cherny'ego „dawne błędy → sprawdzenia CI” (Claude Code), praktyka analizy statycznej w Google, Gao, Bird i Barr (ICSE 2017) · **Ocena:** nowy
+
+Czyta historię błędów, grupuje ją według klas i dla każdej klasy dodaje najprostsze sprawdzenie: typ, regułę lintera, skrypt w CI, a na końcu mały test. `scripts/backtest.py` uruchamia każde sprawdzenie na commicie sprzed poprawki i na poprawce. Liczy się tylko „przed nie przechodzi, po przechodzi”, a błędy bez sprawdzenia zostają w mianowniku. Potem skill szuka każdej znanej klasy błędu w dzisiejszym kodzie.
+
+**Wypróbowany na trzech prawdziwych projektach** (pierwszy przebieg, przed dopasowaniem sprawdzeń):
+
+| Projekt | Złapane znane błędy | Próba kontrolna: nowsze błędy, wcześniej nieczytane |
+|---|---|---|
+| Mały projekt w Pythonie | 8 z 19 commitów z poprawkami | 0 z 4 |
+| Projekt w TypeScripcie i Swifcie | 10 z 88 commitów z poprawkami | 0 z 29 |
+| Aplikacja webowa w TypeScripcie | 9 z 52 pojedynczych błędów | 0 z 7 |
+
+Sprawdzenia nie pozwalają wracać znanym klasom błędów. Nowych błędów nie złapały, więc tego od nich nie oczekuj.
+
+<details>
+<summary><b>Przykład</b></summary>
+
+> „Przejrzyj nasze zamknięte bugi i dodaj sprawdzenia, żeby nie wracały.”
+```
+CAUGHT  #212  [no-float-money]  billing/total.py:41: use Decimal for money (#212)
+MISSED  #231  [strict-null]  passes on the buggy commit
+NONE    #240  [-]  depends on timing
+CAUGHT  #305 (holdout)  [no-float-money]  refunds/api.py:18: use Decimal for money (#212)
+
+Caught, bugs the checks were written from: 1 of 3 (33%)
+Caught, holdout bugs:                      1 of 1 (100%)
+```
+Agent zmienia sprawdzenie dla #231, podaje liczby i zostawia merge człowiekowi.
+
+</details>
+
 #### `decision-record`
 
 **Na bazie:** Architecture Decision Records (Michael Nygard 2011), MADR · **Ocena:** nowy w 0.2.0
@@ -515,7 +549,7 @@ AKCJA       irreversible-action (checklista ► read-back ► wykonanie ► wery
                 └── prompt-injection-guard (zawsze przy niezaufanej treści)
 PRZED PRACĄ clarify-or-proceed
 STYL        ste-writing-style
-WIEDZA      rag-ready-notes · context-handoff · decision-record · agents-md · skill-authoring · agent-commits · readable-code
+WIEDZA      rag-ready-notes · context-handoff · decision-record · agents-md · skill-authoring · agent-commits · readable-code · bug-history-guardrails
 PROJEKT     aviation-checklists
 ```
 
@@ -579,7 +613,7 @@ SpecialSkills/
   pl/<skill>/SKILL.md                      # wersja polska, te same nazwy
   */irreversible-action/references/        # stałe checklisty dla 5 typów akcji
 ```
-23 skille pojedyncze i 3 łańcuchy (`chain-*`) w każdej wersji.
+24 skille pojedyncze i 3 łańcuchy (`chain-*`) w każdej wersji.
 
 Każdy `SKILL.md` ma frontmatter (`name` równy nazwie katalogu, `description` z frazami „Użyj przy” i „Nie używaj do”, `license`). Każdy pojedynczy skill zaczyna się od standardu, z którego pochodzi, i kończy ograniczeniami (albo notą o dowodach) i źródłami; sekcje pomiędzy zależą od skilla. Łańcuchy zamiast źródeł wymieniają wymagane skille. Skille behawioralne mają dwa tryby: **wykonawczy** (agent stosuje protokół teraz) i **projektowy** (snippet do wklejenia w system prompt budowanego agenta). Snippety są po angielsku, bo w tej formie trafiają do promptów.
 
@@ -590,14 +624,15 @@ Każdy `SKILL.md` ma frontmatter (`name` równy nazwie katalogu, `description` z
 ## Kontrola jakości
 
 - **Walidacja przy każdym pushu i pull requeście** (`.github/workflows/validate.yml`): oficjalny walidator Agent Skills (`agentskills validate` z pakietu `skills-ref`) dla każdego skilla, potem `scripts/check_skills.py`. Sprawdza, czy obie wersje mają te same skille, czy odwołania wskazują istniejące skille, czy żadna fraza wyzwalająca nie powtarza się w dwóch skillach i czy każdy opis ma „Użyj przy” i „Nie używaj do”. Release powstaje tylko wtedy, gdy te sprawdzenia przejdą.
-- **Evale wyzwalania** (`evals/`): po 88 próśb na wersję, które powinny albo nie powinny odpalić danego skilla, i skrypt, który pyta model, który skill by wczytał. Uruchamiasz lokalnie z kluczem API albo w **Actions → Trigger evals**.
+- **Evale wyzwalania** (`evals/`): po 91 próśb na wersję, które powinny albo nie powinny odpalić danego skilla, i skrypt, który pyta model, który skill by wczytał. Uruchamiasz lokalnie z kluczem API albo w **Actions → Trigger evals**.
 
 | Router | Angielski | Polski |
 |---|---|---|
 | Claude Sonnet | 85/85 | 85/85 |
 | Qwen4-35B-A3B, 4-bit, lokalnie | 84/85, po poprawce opisu 85/85 | 85/85 |
+| Qwen4-35B-A3B GGUF, lokalnie, 30 grudnia | 91/91 | nie uruchomiono |
 
-Te przebiegi są sprzed `readable-code`, stąd 85 próśb. Każdy przebieg wysłał wszystkie 85 próśb w jednym zapytaniu, jeden raz, a prośby napisał autor opisów. Wyniki pokazują, że opisy da się od siebie odróżnić; nie dowodzą, że skille odpalają się niezawodnie w prawdziwym użyciu. Szczegóły i ograniczenia: [`evals/README.md`](evals/README.md).
+Przebiegi z 85 prośbami są sprzed `readable-code` i `bug-history-guardrails`. Każdy przebieg wysłał wszystkie prośby w jednym zapytaniu, jeden raz, a prośby napisał autor opisów. Wyniki pokazują, że opisy da się od siebie odróżnić; nie dowodzą, że skille odpalają się niezawodnie w prawdziwym użyciu. Szczegóły i ograniczenia: [`evals/README.md`](evals/README.md).
 
 ## Więcej
 

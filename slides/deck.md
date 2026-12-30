@@ -2,7 +2,7 @@
 marp: true
 lang: en
 title: SpecialSkills — battle-tested standards as Agent Skills
-description: 23 skills and 3 chains that turn standards from aviation, intelligence, the military, healthcare, requirements engineering and software engineering into Agent Skills.
+description: 24 skills and 3 chains that turn standards from aviation, intelligence, the military, healthcare, requirements engineering and software engineering into Agent Skills.
 author: Dawid Adamski
 paginate: true
 size: 16:9
@@ -69,7 +69,7 @@ style: |
 
 # Battle-tested standards<br>as Agent Skills
 
-23 skills and 3 chains for AI agents, built from aviation, intelligence analysis, the military, healthcare, requirements engineering, software engineering and technical writing.
+24 skills and 3 chains for AI agents, built from aviation, intelligence analysis, the military, healthcare, requirements engineering, software engineering and technical writing.
 
 **Dawid Adamski** · github.com/DawidAdamski/SpecialSkills · MIT
 
@@ -125,7 +125,7 @@ Every skill slide shows which signals the standard hits.
 | Specs and evals | `ears-requirements` · `gherkin-evals` · `rfc2119-keywords` |
 | Delegation and reporting | `subagent-brief` · `bluf-report` · `context-handoff` · `sbar-escalation` · `minto-report` |
 | Uncertainty and sources | `icd203-uncertainty` · `admiralty-source-grading` |
-| Knowledge and artifacts | `rag-ready-notes` · `decision-record` · `skill-authoring` · `agents-md` · `agent-commits` · `readable-code` · `ste-writing-style` |
+| Knowledge and artifacts | `rag-ready-notes` · `decision-record` · `skill-authoring` · `agents-md` · `agent-commits` · `readable-code` · `bug-history-guardrails` · `ste-writing-style` |
 | Chains | `chain-spec-with-tests` · `chain-delegation` · `chain-research` |
 
 Behavioural skills have two modes: **execution** (the agent applies the protocol now) and **design** (a snippet for the system prompt of the agent you are building).
@@ -1203,6 +1203,66 @@ WARN  c readability (clang-tidy)
 ```
 
 **Result:** the code compiles, and the reviewer is told where it is hard to read.
+
+---
+
+## `bug-history-guardrails`
+<p class="kicker">Artifacts · Claude Code practice, static analysis at Google</p>
+
+<div class="cols">
+<div>
+
+### Based on
+
+- **Boris Cherny's prompt**: read every past bug, write the CI checks that would have prevented it.
+- **Google**: few false alarms, clean up before enforcing.
+
+</div>
+<div>
+
+### Why it's a good skill
+
+- Agents repeat old mistakes. A check guards every later change without a model.
+- `backtest.py` runs each check before and after the real fix.
+- Bugs that no check can catch stay in the score.
+
+<div class="tags"><span class="tag">Agent failure</span><span class="tag">Codifiable</span><span class="tag">Checkable</span></div>
+
+</div>
+</div>
+
+<div class="note">Cherny reported 30-40% on one codebase and gave no method. Measure your own number.</div>
+
+---
+
+## `bug-history-guardrails` — example
+
+<p class="ask"><b>Request:</b> "Add checks so that our closed bugs don't come back."</p>
+
+```text
+CAUGHT  #212  [no-float-money]  billing/total.py:41: use Decimal for money
+MISSED  #231  [strict-null]  passes on the buggy commit
+NONE    #240  [-]  depends on timing
+
+Caught, bugs the checks were written from: 1 of 3 (33%)
+```
+
+**Result:** a measured number, and a list of what is still not guarded.
+
+---
+
+## `bug-history-guardrails` — three trials
+
+| Project | Known bugs caught | Holdout (newer bugs) |
+|---|---|---|
+| Small Python project | 8 of 19 fix commits | 0 of 4 |
+| TypeScript and Swift project | 10 of 88 fix commits | 0 of 29 |
+| TypeScript web application | 9 of 52 single bugs | 0 of 7 |
+
+- The checks stop **known classes** from coming back. They did not catch new bugs.
+- Reading today's code for each known class found a likely missing permission check that no rule saw.
+
+<div class="note">First runs, before the checks were adjusted. One accidental hit in the holdout was removed. The author of the skill ran all three trials.</div>
 
 ---
 
