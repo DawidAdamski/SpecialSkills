@@ -32,7 +32,11 @@ jobs:
           node-version: 22
 
       - name: Build slides
-        run: npx --yes @marp-team/marp-cli@4 --html slides/deck.md -o _site/index.html
+        # marpit 3.2.4 (2026-12-30) needs markdown-it 15, which marp-core 4 does not support:
+        # "utils.assign is not a function". Remove the pin when marp-cli builds without it.
+        run: >-
+          npx --yes -p @marp-team/marp-cli@4.5.1 -p @marp-team/marpit@3.2.3
+          marp --no-stdin --html slides/deck.md -o _site/index.html
 
       - uses: actions/configure-pages@v5
 
