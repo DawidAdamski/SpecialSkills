@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+- `lex` plugin (`plugins/lex/`, in Polish): research on Polish law with three independent checking agents, installed through the new `.claude-plugin/marketplace.json`. It requires the third-party `prawo-pl-eli` plugin.
+- README and slides: the plugin and what plugins and some skills need to run.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added

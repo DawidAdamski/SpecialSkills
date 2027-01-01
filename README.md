@@ -12,7 +12,7 @@
 > [!NOTE]
 > **About the evidence.** For almost none of these standards are there controlled studies on language models. The strong numbers come from human domains (I-PASS handoffs: −23% medical errors, though the study tested a whole bundle of template, training and observation) or adjacent work (Anthropic's Contextual Retrieval: −67% failed retrievals in the full pipeline with reranking). The templates and prompt snippets are a synthesis of the cited sources. Skill selection has been tested on models (see [Quality checks](#quality-checks)); what the skills make agents do has not. Check them against your own evals (`gherkin-evals`) before relying on them.
 
-**Contents:** [Skills at a glance](#skills-at-a-glance) · [Installation](#installation) · [Skills in detail](#skills-in-detail) · [Chains](#chains) · [How the skills are built](#how-the-skills-are-built) · [Quality checks](#quality-checks) · [More](#more) · [Disclaimer](#disclaimer)
+**Contents:** [Skills at a glance](#skills-at-a-glance) · [Installation](#installation) · [Skills in detail](#skills-in-detail) · [Chains](#chains) · [Plugins](#plugins) · [How the skills are built](#how-the-skills-are-built) · [Quality checks](#quality-checks) · [More](#more) · [Disclaimer](#disclaimer)
 
 ## Skills at a glance
 
@@ -595,6 +595,20 @@ Delegation makes sense because there are 4 independent subtasks. The work is spl
 MECE sub-questions (sector, size, Polish implementation timeline). Graded claims: the statute A1 (two independent official sources), a law-firm article C3, a LinkedIn post by an unknown author F6. Conclusion: "likely (55–80%). Confidence: Moderate. What would raise confidence: the final text of the implementing regulations".
 
 </details>
+
+## Plugins
+
+A plugin bundles a skill with its own agents. Plugins are installed from this repository as a Claude Code marketplace; they are not part of the release archives.
+
+| Plugin | Use it for | Requires | Rating |
+|---|---|---|---|
+| [`lex`](plugins/lex/) | Research on Polish law with independent checks (works in Polish) | `prawo-pl-eli` (third party), Python 3.8+ | new |
+
+Installation, optional dependencies and limitations: [`plugins/lex/README.md`](plugins/lex/README.md). `lex` is not legal advice.
+
+### What some skills need
+
+Most skills are plain text and need nothing. Exceptions: `readable-code` runs `scripts/check.py` (Python, plus the compiler or linter of each language; a missing tool is reported as `SKIP`), `bug-history-guardrails` runs `scripts/backtest.py` (Python and git), and the chains need the skills listed in their "Requires skills" section.
 
 ## How the skills are built
 

@@ -1,0 +1,8 @@
+{
+  "name": "specialskills",
+  "description": "Plugins from the SpecialSkills repository.",
+  "owner": { "name": "Dawid Adamski" },
+  "plugins": [
+    { "name": "lex", "source": "./plugins/lex", "description": "Research polskiego prawa z niezależną kontrolą przepisów i założeń." }
+  ]
+}

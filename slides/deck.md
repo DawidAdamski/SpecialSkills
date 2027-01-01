@@ -1419,6 +1419,69 @@ Raise    the final text of the implementing regulations
 
 ---
 
+<!-- _class: divider -->
+
+# Plugins
+
+A skill with its own agents, installed from this repository.
+
+---
+
+## `lex` — research on Polish law
+<p class="kicker">Plugin · one author, three critics with fresh context · new</p>
+
+<div class="cols">
+<div>
+
+### How it works
+
+- Asks for the facts the answer depends on.
+- Fetches every provision in the session, with its ELI identifier.
+- `weryfikator`, `adwokat-diabla` and `praktyk` attack the draft.
+- Ends with what to do and what was **not** checked.
+
+</div>
+<div>
+
+### Example
+
+```text
+/lex:research Jakie opłaty mnie
+obowiązują przy zakupie domu?
+
+→ questions: seller, loan, first home?
+→ provisions + ELI
+→ 3 checks → corrections
+→ report in sprawy/
+```
+
+</div>
+</div>
+
+<div class="note">The plugin works in Polish. Current law only. Not legal advice.</div>
+
+---
+
+## `lex` — what you need
+
+| What | Needed? |
+|---|---|
+| `prawo-pl-eli@gibek-skills` (jamarpl21, third party) | required |
+| `prawo-pl-eureka`, `prawo-pl-cbosa`, `prawo-pl-saos` | recommended, for rulings |
+| Python 3.8+, network access, web search | required |
+| `pdftotext` (poppler) | recommended |
+
+```bash
+claude plugin marketplace add jamarpl21/prawo-pl-eli
+claude plugin install prawo-pl-eli@gibek-skills
+claude plugin marketplace add DawidAdamski/SpecialSkills
+claude plugin install lex@specialskills
+```
+
+Some skills also need tools: `readable-code` (Python, linters), `bug-history-guardrails` (Python, git).
+
+---
+
 ## Getting started
 
 <div class="cols">

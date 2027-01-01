@@ -15,7 +15,7 @@
 > [!NOTE]
 > **Uczciwie o dowodach.** Dla prawie żadnego z tych standardów nie ma kontrolowanych badań na modelach językowych. Mocne liczby pochodzą z dziedzin ludzkich (I-PASS: −23% błędów medycznych, ale badano cały pakiet: szablon, szkolenie i obserwację) albo z prac pokrewnych (Contextual Retrieval: −67% nieudanych wyszukiwań w pełnym potoku z rerankingiem). Szablony i snippety w skillach to synteza ze źródeł. Na modelach sprawdzono wybór skilla (zob. [Kontrola jakości](#kontrola-jakości)), ale nie to, jak skille zmieniają działanie agenta. Przed wdrożeniem sprawdź je na własnych evalach (`gherkin-evals`).
 
-**Spis treści:** [Skille w skrócie](#skille-w-skrócie) · [Instalacja](#instalacja) · [Skille w szczegółach](#skille-w-szczegółach) · [Łańcuchy](#łańcuchy) · [Jak zbudowane są skille](#jak-zbudowane-są-skille) · [Kontrola jakości](#kontrola-jakości) · [Więcej](#więcej) · [Zastrzeżenie](#zastrzeżenie)
+**Spis treści:** [Skille w skrócie](#skille-w-skrócie) · [Instalacja](#instalacja) · [Skille w szczegółach](#skille-w-szczegółach) · [Łańcuchy](#łańcuchy) · [Pluginy](#pluginy) · [Jak zbudowane są skille](#jak-zbudowane-są-skille) · [Kontrola jakości](#kontrola-jakości) · [Więcej](#więcej) · [Zastrzeżenie](#zastrzeżenie)
 
 ## Skille w skrócie
 
@@ -603,6 +603,29 @@ Delegowanie ma sens, bo są 4 niezależne podzadania. Podział MECE po dostawcy,
 Podpytania MECE (sektor, wielkość, terminy wdrożenia w PL) i twierdzenia z ocenami: ustawa A1 (dwa niezależne źródła urzędowe), artykuł kancelarii C3, wpis nieznanego autora na LinkedIn F6. Wniosek: „likely (55–80%). Confidence: Moderate. Co podniosłoby pewność: ostateczny tekst przepisów wykonawczych”.
 
 </details>
+
+## Pluginy
+
+Plugin to skill razem z własnymi agentami. Pluginy instaluje się z tego repozytorium jako marketplace Claude Code; nie ma ich w paczkach z Releases.
+
+| Plugin | Do czego | Wymaga | Ocena |
+|---|---|---|---|
+| [`lex`](plugins/lex/) | Research polskiego prawa z niezależną kontrolą | `prawo-pl-eli` (cudzy), Python 3.8+ | nowy |
+
+Wymagane: `prawo-pl-eli@gibek-skills` z [jamarpl21/prawo-pl-eli](https://github.com/jamarpl21/prawo-pl-eli). Zalecane: `prawo-pl-eureka`, `prawo-pl-cbosa`, `prawo-pl-saos` (interpretacje i wyroki u źródła) oraz `pdftotext` (poppler).
+
+```bash
+claude plugin marketplace add jamarpl21/prawo-pl-eli
+claude plugin install prawo-pl-eli@gibek-skills
+claude plugin marketplace add DawidAdamski/SpecialSkills
+claude plugin install lex@specialskills
+```
+
+Użycie: `/lex:research <pytanie>`. Raporty trafiają do `sprawy/` i mogą zawierać prywatne dane. To nie jest porada prawna.
+
+### Czego wymagają niektóre skille
+
+Większość to sam tekst i nie wymaga niczego. Wyjątki: `readable-code` uruchamia `scripts/check.py` (Python oraz kompilator lub linter danego języka; brak narzędzia daje `SKIP`), `bug-history-guardrails` uruchamia `scripts/backtest.py` (Python i git), a łańcuchy wymagają skilli z sekcji „Wymaga skilli”.
 
 ## Jak zbudowane są skille
 
